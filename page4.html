@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인구·통계 분석 | 서울시 카페 창업 전략 대시보드</title>
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html" class="active">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html">6. 후보 구성·특성</a>
+                <a href="page7.html">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html">8. 상권별 창업 전략</a>
+                <a href="page9.html">9. 브랜드 비교·결론</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">POPULATION & STATISTICS</p>
+                <h1>매출은 <span style="color:#2f5aa8">직장인구</span>를 따라간다</h1>
+                <p>유동·직장·상주인구와 점포당 매출의 관계 (2025)</p>
+            </section>
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">직장인구</p><span class="p4c-chip" id="p4WorkerR"></span>
+                    </div>
+                    <p class="big blue" id="p4Worker">-</p>
+                    <p class="p4c-cap">직장인구 많은 상권 vs 적은 상권 · 점포당 분기 매출 (만원)</p>
+                    <div class="p4c-bars" id="p4WorkerBars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">유동인구</p><span class="p4c-chip" id="p4FloatR"></span>
+                    </div>
+                    <p class="big " id="p4Float" style="color:#8a95a8">-</p>
+                    <p class="p4c-cap">유동인구 많은 상권 vs 적은 상권 · 점포당 분기 매출 (만원)</p>
+                    <div class="p4c-bars" id="p4FloatBars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">상주인구</p><span class="p4c-chip" id="p4ResidentR"></span>
+                    </div>
+                    <p class="big red" id="p4Resident">-</p>
+                    <p class="p4c-cap">상주인구 많은 상권 vs 적은 상권 · 점포당 분기 매출 (만원)</p>
+                    <div class="p4c-bars" id="p4ResidentBars"></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>인구가 많은 상권일수록 매출이 높을까?</h2>
+                    <p class="p3s-sub">인구 3구간별 점포당 분기 매출 중앙값 (2025)</p>
+                    <div class="p3s-chart"><canvas id="p4TierChart"></canvas></div>
+                </article>
+                <article class="panel">
+                    <h2>매출과 함께 움직이는 정도 (상관계수)</h2>
+                    <p class="p3s-sub">0에서 멀수록 관계가 큼, 흐린 막대는 통계적으로 의미 없음 (2025)</p>
+                    <div class="p3s-chart"><canvas id="p4CorrChart"></canvas></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>회귀분석으로 다시 확인</h2>
+                    <p class="p3s-sub" id="p4R2"></p>
+                    <table class="p3s-table">
+                        <thead>
+                            <tr>
+                                <th>요인</th>
+                                <th>매출과의 방향</th>
+                                <th>통계적 의미</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p4CoefBody"></tbody>
+                    </table>
+                </article>
+                <article class="panel">
+                    <h2>창업 예정자라면 이렇게 보세요</h2>
+                    <ul class="p3s-check">
+                        <li><span class="n">1</span><span><b>직장인구 많은 상권부터 보기</b><small id="p4Chk1"></small></span></li>
+                        <li><span class="n">2</span><span><b>유동인구 숫자에 속지 않기</b><small>지나다니는 사람 수와 매출은 거의
+                                    무관</small></span></li>
+                        <li><span class="n">3</span><span><b>주거지 상권은 신중하게</b><small id="p4Chk3"></small></span></li>
+                    </ul>
+                </article>
+            </section>
+
+            <p class="p3s-note">
+                인구 3구간은 2025년 4개 분기가 모두 관측된 상권(1,038곳)을 인구 수 순으로 3등분한 것입니다. 상관계수는 Pearson 기준이며, 회귀는 세 인구와 카페 점포 수(로그
+                변환), 프랜차이즈 비중을 함께 넣은 모형(Model 3)입니다.
+                상관관계이며 인과관계를 뜻하지 않습니다. 원래 상세 차트(Spearman, 2024 비교, R² 비교 등)는 <a href="page4_detail.html">상세 페이지</a>에 그대로
+                있습니다.
+            </p>
+
+            <footer>
+                출처: 서울 열린데이터광장 골목상권분석정보(서울시 상권분석서비스) 추정매출·길단위인구·직장인구·상주인구-상권, 커피-음료, 2024–2025 · 상관·회귀분석 팀 가공
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Chart.js (버전 고정) -->
+    <script src="js/offline-data.js"></script>
+    <script src="vendor/chartjs/chart.umd.js"></script>
+
+    <!-- 프로젝트 JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/pages/page4_summary.js"></script>
+
+</body>
+
+</html>

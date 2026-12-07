@@ -1,0 +1,242 @@
+[
+  {
+    "yr": 2021,
+    "brand": "메가MGC커피",
+    "brandNm": "메가엠지씨커피(MEGA MGC COFFEE)",
+    "corpNm": "(주)앤하우스",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1184.0,
+    "avrgSlsAmt": 286025.0,
+    "arUnitAvrgSlsAmt": 18949.0
+  },
+  {
+    "yr": 2021,
+    "brand": "빽다방",
+    "brandNm": "빽다방",
+    "corpNm": "(주)더본코리아",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 721.0,
+    "avrgSlsAmt": 298566.0,
+    "arUnitAvrgSlsAmt": 22310.0
+  },
+  {
+    "yr": 2021,
+    "brand": "이디야커피",
+    "brandNm": "이디야커피",
+    "corpNm": "(주)이디야",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2875.0,
+    "avrgSlsAmt": 187040.0,
+    "arUnitAvrgSlsAmt": 6570.0
+  },
+  {
+    "yr": 2021,
+    "brand": "컴포즈커피",
+    "brandNm": "컴포즈커피(COMPOSE COFFEE)",
+    "corpNm": "(주)컴포즈커피",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 725.0,
+    "avrgSlsAmt": 244885.0,
+    "arUnitAvrgSlsAmt": 18151.0
+  },
+  {
+    "yr": 2021,
+    "brand": "투썸플레이스",
+    "brandNm": "투썸플레이스",
+    "corpNm": "투썸플레이스(주)",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1218.0,
+    "avrgSlsAmt": 508907.0,
+    "arUnitAvrgSlsAmt": 9110.0
+  },
+  {
+    "yr": 2022,
+    "brand": "메가MGC커피",
+    "brandNm": "메가엠지씨커피(MEGA MGC COFFEE)",
+    "corpNm": "(주)앤하우스",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1593.0,
+    "avrgSlsAmt": 328912.0,
+    "arUnitAvrgSlsAmt": 20250.0
+  },
+  {
+    "yr": 2022,
+    "brand": "빽다방",
+    "brandNm": "빽다방",
+    "corpNm": "(주)더본코리아",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 971.0,
+    "avrgSlsAmt": 285048.0,
+    "arUnitAvrgSlsAmt": 20213.0
+  },
+  {
+    "yr": 2022,
+    "brand": "이디야커피",
+    "brandNm": "이디야커피",
+    "corpNm": "(주)이디야",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 3005.0,
+    "avrgSlsAmt": 180331.0,
+    "arUnitAvrgSlsAmt": 6264.0
+  },
+  {
+    "yr": 2022,
+    "brand": "컴포즈커피",
+    "brandNm": "컴포즈커피(COMPOSE COFFEE)",
+    "corpNm": "(주)컴포즈커피",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1285.0,
+    "avrgSlsAmt": 250746.0,
+    "arUnitAvrgSlsAmt": 17886.0
+  },
+  {
+    "yr": 2022,
+    "brand": "투썸플레이스",
+    "brandNm": "투썸플레이스",
+    "corpNm": "투썸플레이스(주)",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1330.0,
+    "avrgSlsAmt": 506059.0,
+    "arUnitAvrgSlsAmt": 8758.0
+  },
+  {
+    "yr": 2023,
+    "brand": "메가MGC커피",
+    "brandNm": "메가엠지씨커피(MEGA MGC COFFEE)",
+    "corpNm": "(주)앤하우스",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": null,
+    "avrgSlsAmt": null,
+    "arUnitAvrgSlsAmt": null
+  },
+  {
+    "yr": 2023,
+    "brand": "빽다방",
+    "brandNm": "빽다방",
+    "corpNm": "(주)더본코리아",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1228.0,
+    "avrgSlsAmt": 297393.0,
+    "arUnitAvrgSlsAmt": 20432.0
+  },
+  {
+    "yr": 2023,
+    "brand": "이디야커피",
+    "brandNm": "이디야커피",
+    "corpNm": "(주)이디야",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 3005.0,
+    "avrgSlsAmt": 189864.0,
+    "arUnitAvrgSlsAmt": 6440.0
+  },
+  {
+    "yr": 2023,
+    "brand": "컴포즈커피",
+    "brandNm": "컴포즈커피(COMPOSE COFFEE)",
+    "corpNm": "(주)컴포즈커피",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1901.0,
+    "avrgSlsAmt": 253255.0,
+    "arUnitAvrgSlsAmt": 17210.0
+  },
+  {
+    "yr": 2024,
+    "brand": "메가MGC커피",
+    "brandNm": "메가엠지씨커피(MEGA MGC COFFEE)",
+    "corpNm": "(주)앤하우스",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2681.0,
+    "avrgSlsAmt": 362621.0,
+    "arUnitAvrgSlsAmt": 20908.0
+  },
+  {
+    "yr": 2024,
+    "brand": "빽다방",
+    "brandNm": "빽다방",
+    "corpNm": "(주)더본코리아",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1449.0,
+    "avrgSlsAmt": 319087.0,
+    "arUnitAvrgSlsAmt": 21360.0
+  },
+  {
+    "yr": 2024,
+    "brand": "이디야커피",
+    "brandNm": "이디야커피",
+    "corpNm": "(주)이디야",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2805.0,
+    "avrgSlsAmt": 195287.0,
+    "arUnitAvrgSlsAmt": 6447.0
+  },
+  {
+    "yr": 2024,
+    "brand": "컴포즈커피",
+    "brandNm": "컴포즈커피(COMPOSE COFFEE)",
+    "corpNm": "(주)컴포즈커피",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2360.0,
+    "avrgSlsAmt": 265013.0,
+    "arUnitAvrgSlsAmt": 26002.0
+  },
+  {
+    "yr": 2024,
+    "brand": "투썸플레이스",
+    "brandNm": "투썸플레이스",
+    "corpNm": "투썸플레이스(주)",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1484.0,
+    "avrgSlsAmt": 522117.0,
+    "arUnitAvrgSlsAmt": 8949.0
+  },
+  {
+    "yr": 2025,
+    "brand": "메가MGC커피",
+    "brandNm": "메가엠지씨커피(MEGA MGC COFFEE)",
+    "corpNm": "(주)앤하우스",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 3325.0,
+    "avrgSlsAmt": 388443.0,
+    "arUnitAvrgSlsAmt": 22410.0
+  },
+  {
+    "yr": 2025,
+    "brand": "빽다방",
+    "brandNm": "빽다방",
+    "corpNm": "(주)더본코리아",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1712.0,
+    "avrgSlsAmt": 324486.0,
+    "arUnitAvrgSlsAmt": 20517.0
+  },
+  {
+    "yr": 2025,
+    "brand": "이디야커피",
+    "brandNm": "이디야커피",
+    "corpNm": "(주)이디야",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2562.0,
+    "avrgSlsAmt": 194818.0,
+    "arUnitAvrgSlsAmt": 6330.0
+  },
+  {
+    "yr": 2025,
+    "brand": "컴포즈커피",
+    "brandNm": "컴포즈커피(COMPOSE COFFEE)",
+    "corpNm": "(주)컴포즈커피",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 2649.0,
+    "avrgSlsAmt": 271883.0,
+    "arUnitAvrgSlsAmt": 18030.0
+  },
+  {
+    "yr": 2025,
+    "brand": "투썸플레이스",
+    "brandNm": "투썸플레이스",
+    "corpNm": "투썸플레이스(주)",
+    "indutyMlsfcNm": "커피",
+    "frcsCnt": 1510.0,
+    "avrgSlsAmt": 571726.0,
+    "arUnitAvrgSlsAmt": 10051.0
+  }
+]

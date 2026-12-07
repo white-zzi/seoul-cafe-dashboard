@@ -1,0 +1,1339 @@
+/* =========================================================
+   intro.css - INTRO(intro.html): 표지·워크플로우 패널·스크롤 힌트 전용 스타일
+   전체 공통은 css/style.css
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.cv {
+    --navy: #f4f6fa;
+    --ink: #17243a;
+    --sub: #4a5672;
+    --dim: #7b8798;
+    --line: rgba(23, 36, 58, .16);
+    --sky: #2f5aa8;
+    --pink: #d6336c;
+    --sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 44px clamp(20px, 4.5vw, 64px) 36px;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: var(--sans);
+    word-break: keep-all;
+    color-scheme: light;
+}
+
+.cv * {
+    box-sizing: border-box;
+}
+
+.cv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("../../img/cover-bg.jpg") center 60%/cover no-repeat;
+    filter: grayscale(.35) brightness(1.05);
+}
+
+.cv::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(244, 246, 250, .96) 0%, rgba(244, 246, 250, .9) 45%, rgba(244, 246, 250, .6) 75%, rgba(244, 246, 250, .4) 100%), linear-gradient(0deg, rgba(244, 246, 250, .92) 0%, rgba(244, 246, 250, 0) 32%);
+}
+
+.cv-top .cv-eyebrow {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--sky);
+}
+
+.cv-top .cv-meta {
+    margin: 0;
+    letter-spacing: .02em;
+    color: #fff;
+}
+
+.cv-main {
+    margin: auto 0;
+    padding: 40px 0;
+    max-width: 1000px;
+}
+
+.cv-q b {
+    font-weight: 700;
+}
+
+.cv-q .cv-sale {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.cv-find {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 52px;
+    max-width: 1000px;
+}
+
+.cv-find div {
+    padding: 24px 22px;
+    border: 1px solid rgba(23, 36, 58, .16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.685);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.cv-find dt {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--sub);
+}
+
+.cv-find dd {
+    margin: 0;
+    font-size: clamp(20px, 2.1vw, 28px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.cv-find .up {
+    color: var(--sky);
+}
+
+.cv-find .pink {
+    color: var(--pink);
+}
+
+.cv-scope div {
+    flex: 1 1 170px;
+    min-width: 0;
+    padding-right: 16px;
+}
+
+.cv-scope dt {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--dim);
+}
+
+.cv-scope dd {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--sub);
+}
+
+.cv-num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+    .cv {
+        padding: 28px 16px;
+    }
+
+    .cv-find {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 36px;
+    }
+
+    .cv-find div {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 20px 24px;
+        box-sizing: border-box;
+    }
+}
+
+.cv-find dt {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.cv-find dd {
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.wf {
+    --wf-navy: #1b2440;
+    --wf-navy2: #3a4766;
+    --wf-bg: #f4f6f9;
+    --wf-line: #e3e7ee;
+    --wf-text: #1f2937;
+    --wf-sub: #6b7280;
+    --wf-sky: #90caf9;
+    --wf-pink: #f8a5b8;
+    font-family: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--wf-text);
+    word-break: keep-all;
+    background: #fff;
+    border: 1px solid var(--wf-line);
+    border-radius: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: wf;
+    max-width: 100%;
+}
+
+.wf * {
+    box-sizing: border-box;
+}
+
+.wf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.wf-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #5a6b8c;
+    margin: 0 0 6px;
+}
+
+.wf-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--wf-navy);
+}
+
+.wf-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--wf-navy);
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+.wf-label span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--wf-sub);
+    margin-left: 8px;
+}
+
+.wf-row {
+    display: flex;
+    align-items: stretch;
+    background: var(--wf-bg);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.wf-pipe {
+    gap: 0;
+    margin-bottom: 18px;
+}
+
+.wf-sup {
+    gap: 14px;
+}
+
+.wf-card {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--wf-line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.wf-band {
+    background: var(--wf-navy);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    padding: 9px 8px;
+}
+
+.wf-sup .wf-band {
+    background: var(--wf-navy2);
+}
+
+.wf-body {
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.wf-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1;
+    align-content: center;
+}
+
+.wf-card.one .wf-tools {
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1;
+    align-content: center;
+}
+
+.wf-tool {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--wf-line);
+    border-radius: 8px;
+    padding: 8px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--wf-navy);
+    min-width: 0;
+}
+
+.wf-card.one .wf-tool {
+    justify-content: center;
+    padding: 14px 10px;
+    font-size: 15px;
+}
+
+.wf-tool svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+}
+
+.wf-card.one .wf-tool svg {
+    width: 28px;
+    height: 28px;
+}
+
+.wf-tool span {
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.wf-txticon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 5px;
+    background: #4a6ea9;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wf-cap {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--wf-sub);
+    margin: auto 0 0;
+    padding-top: 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.wf-arrow {
+    flex: 0 0 30px;
+    position: relative;
+}
+
+.wf-arrow::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    right: 9px;
+    top: 50%;
+    height: 3px;
+    background: var(--wf-sky);
+    transform: translateY(-50%);
+}
+
+.wf-arrow::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    border: 7px solid transparent;
+    border-left: 9px solid var(--wf-sky);
+    border-right: 0;
+    transform: translateY(-50%);
+}
+
+@container wf (max-width: 1150px) {
+    .wf-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wf-card.one .wf-tool {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .wf-band {
+        font-size: 13px;
+    }
+}
+
+@container wf (max-width: 780px) {
+    .wf-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .wf-card {
+        flex: none;
+    }
+
+    .wf-sup {
+        gap: 12px;
+    }
+
+    .wf-tools {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wf-arrow {
+        flex: 0 0 26px;
+    }
+
+    .wf-arrow::before {
+        left: 50%;
+        right: auto;
+        top: 4px;
+        bottom: 9px;
+        width: 3px;
+        height: auto;
+        transform: translateX(-50%);
+    }
+
+    .wf-arrow::after {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 2px;
+        border: 7px solid transparent;
+        border-top: 9px solid var(--wf-sky);
+        border-bottom: 0;
+        transform: translateX(-50%);
+    }
+}
+
+@container wf (max-width: 440px) {
+    .wf-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wf-row {
+        padding: 10px;
+    }
+
+    .wf-body {
+        padding: 12px 10px 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .wf {
+        padding: 16px;
+    }
+}
+
+#workflow .wf-head {
+    display: none;
+}
+
+#workflow .wf {
+    padding: 22px;
+}
+
+.sx {
+    --sx-navy: #1b2440;
+    --sx-line: #dde2ec;
+    --sx-ink: #1b2440;
+    --sx-sub: #4a5672;
+    --sx-dim: #6b7590;
+    --sx-barg: #b7bfd1;
+    --sx-pink: #d6336c;
+    --sx-red: #e03a5a;
+    --sx-sky: #2f5aa8;
+    --sx-sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --sx-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    color-scheme: light;
+    background: #ffffff;
+    color: var(--sx-ink);
+    font-family: var(--sx-sans);
+    word-break: keep-all;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 32px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.sx * {
+    box-sizing: border-box;
+}
+
+.sx-in {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.sx-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--sx-sky);
+    margin: 0 0 14px;
+}
+
+.sx-h {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(30px, 4.6vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+
+.sx-h em {
+    font-style: normal;
+    color: var(--sx-pink);
+}
+
+.sx-lede {
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--sx-sub);
+}
+
+@keyframes sx-grow {
+  from {
+    transform: scaleX(0)
+  }
+
+  to {
+    transform: scaleX(1)
+  }
+}
+
+/* 과포화·개폐업 배경을 대시보드 페이지(시장 현황 등)와 같은 연회색으로, 카드는 흰색 패널로 */
+.sx,
+.oc {
+    background: #f4f6fa;
+}
+
+/* 글꼴 통일(12/3): 2. 영향 요인 등 대시보드 페이지(css/style.css)와 같은 글꼴, 숫자용 고정폭 글꼴도 사용 안 함 */
+.cv,
+.cv *,
+.sx,
+.sx *,
+.oc,
+.oc *,
+.wf,
+.wf * {
+    font-family: "Pretendard", "Noto Sans KR", sans-serif !important;
+}
+
+/* ── INTRO는 한 화면 고정 (스크롤바 없음) ── */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+#cover {
+    height: 100vh;
+    min-height: 100vh;
+}
+
+/* ── 워크플로우: 평소엔 숨어 있다가 오른쪽에서 펼쳐져 풀스크린을 덮음 ── */
+#workflow {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    height: 100vh;
+    min-height: 0;
+    overflow-y: auto;
+    justify-content: flex-start;
+    clip-path: inset(0 0 0 100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: clip-path .7s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .7s;
+}
+
+#workflow .sx-in {
+    margin: auto;
+}
+
+/* 내용이 짧으면 가운데, 길면 위에서부터 스크롤 */
+body.wf-open #workflow {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: clip-path .7s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+}
+
+#workflow {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#workflow::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── 오른쪽 세로 탭 (여는 요소) ── */
+.wf-handle {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;   /* 워크플로우 화면(50) 아래: 열리면 화면이 덮고, 닫히면 화면이 걷히며 드러남 */
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 12px;
+    border: 0;
+    border-radius: 14px 0 0 14px;
+    background: #17243a;
+    color: #fff;
+    cursor: pointer;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    box-shadow: -4px 0 18px rgba(23, 36, 58, .25);
+    transition: padding .25s ease, background .25s ease;
+}
+
+.wf-handle:hover {
+    padding-right: 20px;
+    background: #2f5aa8;
+}
+
+.wf-handle-arrow {
+    font-size: 12px;
+}
+
+.wf-handle-text {
+    writing-mode: vertical-rl;
+    letter-spacing: .2em;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ── 닫기 버튼: #workflow 안에 들어 있어서 화면과 같은 모양으로 걷히며 가려짐 ── */
+.wf-close {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 12px;
+    border: 0;
+    border-radius: 14px 0 0 14px;
+    background: #17243a;
+    color: #fff;
+    cursor: pointer;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: -4px 0 18px rgba(23, 36, 58, .25);
+    transition: padding .25s ease, background .25s ease;
+}
+
+.wf-close:hover {
+    padding-right: 20px;
+    background: #2f5aa8;
+}
+
+.wf-close-arrow {
+    font-size: 12px;
+}
+
+.wf-close-text {
+    writing-mode: vertical-rl;
+    letter-spacing: .2em;
+}
+
+/* ── 두 탭(PROJECT WORKFLOW / CLOSE WORKFLOW)의 크기를 똑같이 고정 ── */
+.wf-handle,
+.wf-close {
+    box-sizing: border-box;
+    width: 40px;
+    height: 250px;
+    padding: 0;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    transition: width .25s ease, background .25s ease;
+}
+
+.wf-handle:hover,
+.wf-close:hover {
+    width: 48px;
+    padding: 0;
+}
+
+.wf-handle-arrow,
+.wf-close-arrow {
+    line-height: 1;
+}
+
+body.wf-open .scroll-hint {
+    display: none;
+}
+
+/* ── 하단 스크롤 안내 ── */
+.scroll-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 45;
+    transform: translateX(-50%);
+    color: #4a5672;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    animation: hintBounce 1.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes hintBounce {
+
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: .4;
+  }
+
+  50% {
+    transform: translate(-50%, 6px);
+    opacity: 1;
+  }
+}
+
+/* 버튼을 누르면 intro 전체가 서서히 사라짐 */
+/* ── 사라지는 효과 (이전에 넣은 것과 같음, 없으면 추가) ── */
+body {
+    margin: 0;
+    background: #f4f6fa;
+    transition: opacity .6s ease;
+}
+
+body.leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 표지: 헤드라인부터 차례로 천천히 나타남 */
+@keyframes cvFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cv-top,
+.cv-rule,
+.cv-topic,
+.cv-q,
+.cv-lede,
+.cv-find div,
+.cv-scope {
+    animation: cvFade 1.2s ease backwards;
+}
+
+.cv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--sub);
+    animation-delay: .2s;
+}
+
+.cv-rule {
+    width: 44px;
+    height: 3px;
+    background: var(--sky);
+    border-radius: 2px;
+    margin: 0 0 26px;
+    animation-delay: .5s;
+}
+
+.cv-topic {
+    margin: 0 0 20px;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    animation-delay: .8s;
+}
+
+/* 헤드라인 */
+.cv-q {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
+    color: var(--ink);
+    animation-delay: 1.4s;
+}
+
+/* 질문 */
+.cv-lede {
+    margin: 16px 0 0;
+    max-width: 56ch;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--sub);
+    animation-delay: 2s;
+}
+
+/* 설명 */
+.cv-find div:nth-child(1) {
+    animation-delay: 2.6s;
+}
+
+.cv-find div:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.cv-find div:nth-child(3) {
+    animation-delay: 3.4s;
+}
+
+.cv-scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    animation-delay: 4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* 맨 아래 데이터·기간 정보 */
+    .cv * {
+        animation: none !important;
+    }
+}
+
+/* 설명글 ↔ 핵심 3가지 */
+#cover .cv-find dt {
+    margin-bottom: 12px;
+    margin: 0 0 12px;
+}
+
+/* 위 구분선 ↔ 정보 줄 */
+#cover .cv-scope dt {
+    margin: 0 0 6px;
+}
+
+/* 항목명 ↔ 내용 */
+#cover .cv-scope dd {
+    line-height: 1.6;
+}
+
+/* ===== 표지 간격 정리 ===== */
+/* ===== 표지 전체 간격 ===== */
+#cover.cv {
+    padding: 40px clamp(20px, 4.5vw, 64px) 100px;
+    box-sizing: border-box;
+}
+
+/* 위 40 / 아래 76 (SCROLL ↓ 자리 확보) */
+#cover .cv-main {
+    padding: 32px 0;
+}
+
+/* ① 헤드라인 영역 */
+/* ===== 헤드라인 영역 ===== */
+#cover .cv-rule {
+    margin: 0 0 28px;
+}
+
+/* 파란 선 ↔ 헤드라인 */
+#cover .cv-topic {
+    margin-bottom: 24px;
+    margin: 0 0 24px;
+    line-height: 1.2;
+}
+
+/* 헤드라인 ↔ 보조 헤드라인 */
+#cover .cv-q {
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* 보조 헤드라인 줄 간격 */
+#cover .cv-lede {
+    margin-top: 24px;
+    margin: 24px 0 0;
+    line-height: 1.85;
+}
+
+/* ② 핵심 3가지 */
+/* ===== 핵심 3개 카드 ===== */
+#cover .cv-find {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 48px;
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+}
+
+#cover .cv-find div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 24px 22px !important;
+    border: 1px solid rgba(23, 36, 58, .16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55) !important;
+    box-sizing: border-box;
+}
+
+#cover .cv-find div:first-child {
+    padding-left: 22px !important;
+}
+
+#cover .cv-find dt {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+#cover .cv-find dd {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+/* ③ 하단 정보 (데이터·업종·기간·분석 상권·방법) */
+/* ===== 하단 분석 범위 정보 ===== */
+#cover .cv-scope {
+    padding-top: 10px;
+    gap: 14px 0;
+}
+
+#cover .cv-scope div {
+    padding-right: 28px;
+    margin-right: 12px;
+    border-right: 1px solid var(--line);
+}
+
+#cover .cv-scope div:last-child {
+    border-right: none;
+}
+
+#cover .cv-scope dt {
+    margin: 0 0 6px;
+}
+
+#cover .cv-scope dd {
+    line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+    /* ===== 모바일 대응 ===== */
+    #cover .cv-find {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 36px;
+    }
+
+    #cover .cv-find div {
+        padding: 20px 22px !important;
+    }
+
+    #cover .cv-find div:first-child {
+        padding-left: 22px !important;
+    }
+}
+
+/* 핵심 3개 카드 */
+#cover .cv-find {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 48px 0 0;
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+}
+
+#cover .cv-find div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px 22px !important;
+    border: 1px solid rgba(23, 36, 58, .16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55) !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    #cover .cv-find {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 36px;
+    }
+
+    #cover .cv-find div {
+        margin: 0;
+        padding: 20px 22px !important;
+    }
+}
+
+
+/* =========================================================
+   12/6: 표지 어두운 테마 (예시 포스터 참고: 어두운 배경 + 밝은 글씨)
+   - 배경: 대시보드 상단 헤더·PROJECT WORKFLOW 버튼과 같은 남색 #17243a 계열,
+     사진은 어둡게 눌러서 오른쪽에만 은은하게 보이게 (글씨 있는 왼쪽은 더 어둡게)
+   - 글씨: 흰색 / 흐린 흰색, 강조색은 어두운 바탕에서 읽히게 밝은 톤
+   - PROJECT WORKFLOW 버튼: 배경이 어두워져 묻히므로 버튼은 흰색, 글씨는 남색으로 서로 바꿈
+   - 워크플로우 패널(흰 바탕)과 그 안의 CLOSE 버튼(남색)은 그대로
+   ========================================================= */
+body {
+    background: #17243a;
+}
+
+#cover.cv {
+    --navy: #17243a;
+    --ink: #ffffff;
+    --sub: rgba(255, 255, 255, .72);
+    --dim: rgba(255, 255, 255, .5);
+    --line: rgba(255, 255, 255, .16);
+    --sky: #8fb3f0;
+    --pink: #ff8fb0;
+    color-scheme: dark;
+}
+
+#cover.cv::before {
+    filter: grayscale(.45) brightness(.75) contrast(1.05);   /* 12/6: 사진 조금 더 보이게 (.55 → .75) */
+}
+
+#cover.cv::after {
+    background:
+        linear-gradient(90deg, rgba(23, 36, 58, .92) 0%, rgba(23, 36, 58, .8) 40%, rgba(23, 36, 58, .5) 70%, rgba(23, 36, 58, .3) 100%),
+        linear-gradient(0deg, rgba(23, 36, 58, .9) 0%, rgba(23, 36, 58, 0) 30%);   /* 12/6: 남색 덮개를 옅게 (글씨 있는 왼쪽은 진하게 유지) */
+}
+
+/* 핵심 3가지: 흰 반투명 카드 → 어두운 바탕 위 아주 옅은 유리 카드 */
+#cover .cv-find div {
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .06) !important;
+}
+
+#cover .cv-find dd {
+    color: #ffffff;
+}
+
+#cover .cv-find .up {
+    color: var(--sky);
+}
+
+#cover .cv-find .pink {
+    color: var(--pink);
+}
+
+/* 오른쪽 PROJECT WORKFLOW 버튼: 흰 버튼 + 남색 글씨 */
+.wf-handle {
+    background: #ffffff;
+    color: #17243a;
+    box-shadow: -4px 0 18px rgba(0, 0, 0, .35);
+}
+
+.wf-handle:hover {
+    background: #e8eef8;
+    color: #17243a;
+}
+
+/* 하단 SCROLL ↓ 안내 */
+.scroll-hint {
+    color: rgba(255, 255, 255, .75);
+}
+
+/* =========================================================
+   12/6: 표지 레이아웃 업그레이드 - 배경은 분위기만, 글씨는 또렷하게 (예시 포스터 방식)
+   - 배경 사진을 살짝 흐리게 해서 세부 모양이 시선을 끌지 않게
+   - 제목을 두 줄로 크게 (화면 높이에 맞춰 크기 조절, 발표 화면 1280×720에서도 한 화면)
+   - 글씨 뒤 옅은 그림자, 결론 카드는 진한 남색 유리
+   ========================================================= */
+#cover.cv::before {
+    inset: -12px;                                   /* 흐림 효과로 가장자리가 비치지 않게 살짝 크게 */
+    filter: grayscale(.45) brightness(.75) contrast(1.05) blur(3px);
+}
+
+/* 제목: 두 줄, 크게 */
+#cover .cv-topic {
+    margin: 0 0 clamp(14px, 2.6vh, 24px);
+    font-size: clamp(44px, min(6.6vw, 10.5vh), 96px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+
+#cover .cv-rule {
+    margin: 0 0 clamp(16px, 3vh, 28px);
+}
+
+#cover .cv-main {
+    padding: clamp(12px, 3vh, 32px) 0;
+}
+
+/* 질문·설명 */
+#cover .cv-q {
+    font-size: clamp(17px, min(1.7vw, 2.9vh), 24px);
+}
+
+#cover .cv-lede {
+    margin-top: clamp(10px, 2vh, 20px);
+    line-height: 1.75;
+}
+
+/* 글씨 뒤 옅은 그림자: 배경 위에서 윤곽이 또렷하게 (테두리처럼 보이지 않을 만큼) */
+#cover .cv-topic,
+#cover .cv-q,
+#cover .cv-lede,
+#cover .cv-top {
+    text-shadow: 0 2px 16px rgba(10, 18, 32, .55), 0 1px 2px rgba(10, 18, 32, .4);
+}
+
+/* 결론 카드 3개: 진한 남색 유리 (뒤 사진이 카드 글씨와 겹치지 않게) */
+#cover .cv-find {
+    margin-top: clamp(20px, 4.5vh, 44px);
+}
+
+#cover .cv-find div {
+    padding: clamp(16px, 2.6vh, 24px) 22px !important;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(17, 28, 46, .72) !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* 하단 분석 범위 줄: 바탕을 조금 깔아 읽기 쉽게 */
+#cover .cv-scope {
+    padding-top: 14px;
+}
+
+/* =========================================================
+   12/6: 하단 분석 범위 줄 정리 - 맨 위 가로선 하나만, 세로선 없이 같은 간격으로 구분
+   칸 너비는 내용 길이만큼 (예전: 같은 너비로 나눠 짧은 항목 옆이 비고, 긴 항목은 두 줄로 꺾임)
+   ========================================================= */
+#cover .cv-scope {
+    gap: 14px 44px;
+    padding-top: 16px;
+}
+
+#cover .cv-scope div {
+    flex: 0 1 auto;
+    padding-right: 0;
+    margin-right: 0;
+    border-right: 0;
+}
+
+#cover .cv-scope dt {
+    margin: 0 0 6px;
+    color: rgba(255, 255, 255, .5);
+}
+
+#cover .cv-scope dd {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .85);
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    #cover .cv-scope {
+        gap: 12px 28px;
+    }
+
+    #cover .cv-scope dd {
+        white-space: normal;
+    }
+}
+
+/* =========================================================
+   12/6: 표지 글자 다듬기 (자간·크기)
+   - 한글에 넓게 들어간 자간(영어 대문자용)을 줄임
+   - 어두운 바탕에서 작아 보이던 글씨를 조금 키움
+   - 24px 이상 한글은 자간을 살짝 좁힘
+   ========================================================= */
+#cover .cv-top .cv-eyebrow {
+    letter-spacing: .02em;                 /* +0.12em → +0.02em */
+}
+
+#cover .cv-q {
+    letter-spacing: -.02em;                /* 0 → -0.02em */
+}
+
+#cover .cv-lede {
+    max-width: 60ch;
+    font-size: 16px;                       /* 14.5px → 16px */
+    letter-spacing: -.01em;
+}
+
+#cover .cv-find dt {
+    font-size: 13px;                       /* 12.5px → 13px */
+}
+
+#cover .cv-scope dt {
+    font-size: 12px;                       /* 11px → 12px */
+    letter-spacing: 0;                     /* +0.1em → 0 */
+}
+
+/* =========================================================
+   12/6: 워크플로우 버튼이 벽(화면 오른쪽 끝) 안으로 숨었다가 나오는 동작
+   열 때:  PROJECT WORKFLOW 버튼이 벽 속으로 숨음(0.3초) → 패널이 펼쳐짐(0.7초) → CLOSE 버튼이 벽에서 나옴
+   닫을 때: CLOSE 버튼이 벽 속으로 숨음 → 패널이 닫힘 → PROJECT WORKFLOW 버튼이 다시 나옴
+   순서는 transition-delay(지연 시간)로만 맞춤, js 변경 없음
+   ========================================================= */
+:root {
+    --wf-hide: .3s;      /* 버튼이 벽으로 들어가는 시간 */
+    --wf-panel: .7s;     /* 패널이 펼쳐지고 닫히는 시간 */
+}
+
+/* 닫힌 상태: PROJECT WORKFLOW 보임, CLOSE 숨음 */
+.wf-handle {
+    transform: translate(0, -50%);
+    transition:
+        transform .45s cubic-bezier(.2, .8, .2, 1) calc(var(--wf-hide) + var(--wf-panel) - .1s),   /* 패널이 다 닫힌 뒤 나옴 */
+        width .25s ease, background .25s ease;
+}
+
+.wf-close {
+    transform: translate(160%, -50%);
+    transition:
+        transform var(--wf-hide) cubic-bezier(.5, 0, .75, 0) 0s,     /* 누르자마자 벽으로 */
+        width .25s ease, background .25s ease;
+}
+
+/* 열린 상태: PROJECT WORKFLOW 숨음, CLOSE 보임 */
+body.wf-open .wf-handle {
+    transform: translate(160%, -50%);
+    transition:
+        transform var(--wf-hide) cubic-bezier(.5, 0, .75, 0) 0s,     /* 누르자마자 벽으로 */
+        width .25s ease, background .25s ease;
+}
+
+body.wf-open .wf-close {
+    transform: translate(0, -50%);
+    transition:
+        transform .45s cubic-bezier(.2, .8, .2, 1) calc(var(--wf-hide) + var(--wf-panel) - .1s),   /* 패널이 다 펼쳐진 뒤 나옴 */
+        width .25s ease, background .25s ease;
+}
+
+/* 패널은 버튼이 다 숨은 뒤에 움직이기 시작 */
+#workflow {
+    transition: clip-path var(--wf-panel) cubic-bezier(.2, .7, .2, 1) var(--wf-hide),
+        visibility 0s linear calc(var(--wf-hide) + var(--wf-panel));
+}
+
+body.wf-open #workflow {
+    transition: clip-path var(--wf-panel) cubic-bezier(.2, .7, .2, 1) var(--wf-hide),
+        visibility 0s;
+}
+
+/* 움직임을 줄이는 설정이면 바로 바뀜 */
+@media (prefers-reduced-motion: reduce) {
+    .wf-handle,
+    .wf-close,
+    body.wf-open .wf-handle,
+    body.wf-open .wf-close,
+    #workflow,
+    body.wf-open #workflow {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   12/6: 워크플로우 제목 "데이터 수집부터 대시보드까지" - 강조형(52px) → 대시보드 page3~10 제목과 같은 크기
+   (영문 소제목·제목·설명 세 줄을 page3~10 .page-title 과 같게)
+   ========================================================= */
+#workflow .sx-eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .136em;
+    color: #6481a7;
+}
+
+#workflow .sx-h {
+    margin: 0 0 8px;
+    font-size: 28px;          /* 52px → 28px */
+    font-weight: 700;         /* 900 → 700 */
+    line-height: 1.3;
+    letter-spacing: -.02em;
+}
+
+#workflow .sx-lede {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #78869a;
+}

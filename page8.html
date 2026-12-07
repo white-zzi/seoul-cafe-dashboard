@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상권별 창업 전략 | 서울시 카페 창업 전략 대시보드</title>
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+    <link rel="stylesheet" href="css/pages/page8.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html">6. 후보 구성·특성</a>
+                <a href="page7.html">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html" class="active">8. 상권별 창업 전략</a>
+                <a href="page9.html">9. 브랜드 비교·결론</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">STARTUP STRATEGY</p>
+                <h1>상권 종류마다 <span style="color:#2f5aa8">전략이 다르다</span></h1>
+                <p>우선 검토 상권 163곳을 상권 종류별로 나눠 본 창업 방향 (2025)</p>
+            </section>
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">발달상권 · 직장인 수요</p><span class="p4c-chip" id="p8C1Chip"></span>
+                    </div>
+                    <p class="big blue" id="p8C1">-</p>
+                    <p class="p4c-cap">평균 직장인구 · 골목상권과 비교</p>
+                    <div class="p4c-bars" id="p8C1Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">골목상권 · 개인 카페</p><span class="p4c-chip" id="p8C2Chip"></span>
+                    </div>
+                    <p class="big" id="p8C2" style="color:#16856A">-</p>
+                    <p class="p4c-cap">개인(비프랜차이즈) 카페 비중</p>
+                    <div class="p4c-bars" id="p8C2Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">관광특구 · 고매출 고비용</p><span class="p4c-chip" id="p8C3Chip"></span>
+                    </div>
+                    <p class="big red" id="p8C3">-</p>
+                    <p class="p4c-cap">점포당 분기 매출 중앙값 · 연간 점포 순증감</p>
+                    <div class="p4c-bars" id="p8C3Bars"></div>
+                </article>
+            </section>
+
+            <!-- 12/6: 전략 카드 4장이 무엇을 나타내는지 설명 -->
+            <p class="p8grid-sub">상권 종류별 창업 전략 · 우선 검토 상권만 상권 종류별로 묶은 값 (2025)</p>
+            <section class="p8grid" id="p8Grid"></section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>창업 형태별로 꼭 볼 것</h2>
+                    <p class="p3s-sub">개인 카페·프랜차이즈·공통으로 나눠 확인할 지표 · <span style="color:#d6336c">빨간 글씨</span>는 데이터에 없어 추가 조사가 필요한 항목</p>
+                    <div class="p8chk" id="p8Chk"></div>
+                </article>
+                <article class="panel">
+                    <h2>창업 예정자라면 이렇게 보세요</h2>
+                    <ul class="p3s-check">
+                        <li><span class="n">1</span><span><b>내 카페 형태부터 정하기</b><small id="p8Chk1"></small></span></li>
+                        <li><span class="n">2</span><span><b>매출이 높으면 비용도 높다</b><small id="p8Chk2"></small></span></li>
+                        <li><span class="n">3</span><span><b>임대료·초기 투자비는 따로 확인</b><small>이 데이터에는 없으니 현장·부동산 조사가
+                                    필수</small></span></li>
+                    </ul>
+                </article>
+            </section>
+
+            <p class="p3s-note">
+                수치는 우선 검토형 상권만 상권 종류별로 묶은 값(점포당 분기 매출 중앙값, 집계 폐업비율·프랜차이즈 비중, 평균 직장인구, 2025)입니다. 대표 사례는 매출·폐업 백분위 종합점수 1위
+                상권이며 성공 순위가 아닌 참고 사례입니다.
+                유형별 사례 3곳씩과 상세 검토 기준표는 <a href="page8_detail.html">상세 페이지</a>에 그대로 있습니다.
+            </p>
+
+            <footer>
+                출처: 서울 열린데이터광장 골목상권분석정보(서울시 상권분석서비스) 추정매출·점포·인구-상권, 커피-음료, 2025 · 팀 가공
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/offline-data.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/pages/page8_summary.js"></script>
+
+</body>
+
+</html>

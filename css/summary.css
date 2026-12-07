@@ -1,0 +1,307 @@
+/* =========================================================
+   summary.css - 요약 페이지(page3~page10) 공통 부품
+   카드(p3s-card), 표(p3s-table), 막대(p4c-row), 체크포인트(p3s-check) 등
+   예전에는 페이지마다 같은 코드가 복사돼 있던 것을 한 곳으로 모음.
+   페이지마다 다른 값은 css/pages/pageN.css 에서 덮어씀.
+   ========================================================= */
+
+/* 12/4: 후보 유형 4색 기준 (3장 후보 상권 page5·6 전용, 브랜드 색과는 별개)
+   text: 글자·큰 숫자 / graph: 그래프 막대·점 / bg: 카드 바탕 / line: 카드 테두리
+   js/shared.js 의 TYPE_TONE 과 같은 값 (차트는 css 변수를 못 읽어서 두 곳에 적음) */
+:root {
+    --pri-text: #16856A;  --pri-graph: #16856A;  --pri-bg: #eaf5f1;  --pri-line: #bfe3d7;   /* 우선 검토형: 초록 (page9 빽다방) */
+    --dan-text: #d6336c;  --dan-graph: #d6336c;  --dan-bg: #fdecef;  --dan-line: #f6c9d3;   /* 위험 검토형: 분홍 (page9 메가) */
+    --dem-text: #2f5aa8;  --dem-graph: #2f5aa8;  --dem-bg: #e8eef8;  --dem-line: #c9d6ee;   /* 수요 검토형: 남색 (page9 투썸) */
+    --cau-text: #c47f00;  --cau-graph: #f19e04;  --cau-bg: #fef6e7;  --cau-line: #f8dfb0;   /* 신중 검토형: 주황 (page9 컴포즈, 글자는 읽히게 조금 진하게) */
+}
+
+/* 12/4: 브랜드 5색 기준 (4장 page9 브랜드 비교·page10 창업비용 전용, 후보 유형 색과는 별개)
+   graph: 그래프 막대·선·점 / text: 글자·큰 숫자 (밝은 색은 흰 바탕에서 읽히게 진하게)
+   js/shared.js 의 BRAND_TONE 과 같은 값. 브랜드에는 이 다섯 색만 씀 */
+:root {
+    --br-twosome: #d0384a;  --br-twosome-text: #d0384a;   /* 투썸: 딥 레드 */
+    --br-mega:    #e0a800;  --br-mega-text:    #c49200;   /* 메가(저가 브랜드 대표): 머스터드 */
+    --br-ediya:   #2f5aa8;  --br-ediya-text:   #2f5aa8;   /* 이디야: 남색 */
+    --br-paik:    #2a9d8f;  --br-paik-text:    #2a9d8f;   /* 빽다방: 청록 */
+    --br-compose: #5c4a3d;  --br-compose-text: #5c4a3d;   /* 컴포즈: 다크 브라운 */
+}
+.p3s-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.p3s-card {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 24px;   /* 12/4: 22px 22px 20px → 큰 박스(.panel)와 같은 24px */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.p3s-card .k {
+    font-size: 13px;
+    color: #7b8798;
+    margin: 0;
+}
+
+.p3s-card .big {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    margin: 6px 0 2px;
+}
+
+.p3s-card .big.blue {
+    color: #2f5aa8;
+}
+
+.p3s-card .big.red {
+    color: #d6336c;
+}
+
+.p3s-card .cmp {
+    font-size: 14px;
+    color: #263247;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.p3s-card .cmp b {
+    font-variant-numeric: tabular-nums;
+}
+
+.p3s-card .sm {
+    font-size: 12px;
+    color: #8a95a8;
+    margin: 4px 0 0;
+    line-height: 1.6;
+}
+
+.p3s-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.p3s-check li {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #263247;
+}
+
+.p3s-check li b {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #17243a;
+}
+
+.p3s-check li small {
+    display: block;
+    font-size: 13px;
+    color: #7b8798;
+    margin-top: 2px;
+}
+
+.p3s-check {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.p3s-sub {
+    font-size: 13px;
+    color: #7b8798;
+    margin: -6px 0 14px;
+    line-height: 1.6;
+}
+
+.p3s-chart {
+    position: relative;
+    height: 300px;
+}
+
+.p3s-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.p3s-table th {
+    font-weight: 600;
+    color: #7b8798;
+    font-size: 12px;
+    text-align: right;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.p3s-table th:first-child,
+.p3s-table td:first-child {
+    text-align: left;
+}
+
+.p3s-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #f0f3f7;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.p3s-table tr.hl td {
+    background: #fff5f7;
+}
+
+.p3s-table .neg {
+    color: #d6336c;
+    font-weight: 600;
+}
+
+.p3s-table .tag {
+    font-size: 11px;
+    color: #8a95a8;
+    margin-left: 4px;
+}
+
+.p3s-check li span.n {
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e8eef8;
+    color: #2f5aa8;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.p3s-note {
+    font-size: 12px;
+    color: #8a95a8;
+    line-height: 1.7;
+    margin-top: 6px;
+}
+
+.p3s-note a {
+    color: #5b7bb0;
+}
+
+@media (max-width: 1100px) {
+    .p3s-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .p3s-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.p4c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.p4c-top .k {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344c70;
+}
+
+.p4c-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 99px;
+    background: #eef2f8;
+    color: #5b6f93;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.p4c-chip.dim {
+    background: #f3f4f6;
+    color: #9aa3b2;
+}
+
+.p4c-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.p4c-row {
+    display: grid;
+    grid-template-columns: 62px 1fr 58px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #7b8798;
+}
+
+.p4c-cap {
+    font-size: 12px;
+    color: #8a95a8;
+    margin: 6px 0 0;
+}
+
+.p4c-row .t {
+    height: 8px;
+    background: #f0f3f7;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.p4c-row .t i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.p4c-row b {
+    color: #263247;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* 12/4: 숫자 카드 안 가로 막대는 모든 페이지에서 카드 아래쪽에 붙임
+   (막대 개수가 달라도 옆 카드와 막대 끝선이 맞음). 예전엔 page3·7·8·9·10에만 있던 규칙 */
+.p3s-cards .p3s-card .p4c-bars {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+/* 12/6: 글자 다듬기 (INTRO와 같은 기준, page3~10 공통) */
+.p4c-chip {
+    font-size: 12px;            /* 11.5px → 12px: 카드 오른쪽 둥근 상자 */
+}
+
+.p3s-table .tag {
+    font-size: 12px;            /* 11px → 12px: 표 안 작은 꼬리표 */
+}
+
+.p4c-cap {
+    line-height: 1.5;           /* 기본값 → 1.5: 두 줄로 넘어가는 막대 위 설명 */
+}
+
+.p3s-card .k,
+.p4c-top .k {
+    line-height: 1.4;           /* 기본값 → 1.4: 두 줄로 꺾이는 카드 제목 */
+}

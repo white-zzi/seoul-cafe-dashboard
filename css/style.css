@@ -1,0 +1,415 @@
+/* =========================================================
+   style.css - 대시보드 전체 공통 스타일
+   1. 기본          2. 헤더          3. 레이아웃·제목
+   4. 사이드바      5. 패널·푸터     6. 모바일(760px 이하)
+   7. 통합창(index.html)            8. 페이지 등장 효과
+   9. 요약 페이지(page3~10) 카드 간격 보정
+   - 요약 페이지 공통 부품: css/summary.css
+   - 페이지별 스타일: css/pages/페이지명.css
+   ========================================================= */
+
+
+/* ===== 1. 기본 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    background: #f4f6fa;
+    color: #263247;
+}
+
+
+/* ===== 2. 헤더 ===== */
+.header {
+    height: 70px;
+    background: #17243a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.header-info {
+    font-size: 13px;
+    color: #c5d0e0;
+}
+
+
+/* ===== 3. 레이아웃·제목 ===== */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.page-title {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #6481a7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.page-title h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    line-height: 1.3;            /* 12/6: 기본값 → 1.3 */
+    letter-spacing: -.02em;      /* 12/6: 0 → -0.02em (큰 한글은 살짝 좁게, 박스 제목 h2와 같은 방향) */
+}
+
+.page-title p:last-child {
+    color: #78869a;
+    font-size: 14px;
+    line-height: 1.6;            /* 12/6: 기본값 → 1.6 (두 줄로 넘어갈 때 덜 빡빡하게) */
+}
+
+
+/* ===== 4. 사이드바 ===== */
+.sidebar {
+    width: 248px;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 26px 16px 24px;
+    border-right: 1px solid #e5e9f0;
+}
+
+/* 사이드바 제목 */
+.sidebar h2 {
+    margin-bottom: 28px;
+    padding: 0 12px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* 메뉴 영역 */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* 메뉴 그룹 제목 (1차 메뉴) */
+.sidebar .nav-chapter {
+    display: block;
+    margin-top: 24px;
+    padding: 12px 12px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: #94a3b8;
+    border-top: 1px solid #e5e9f0;
+}
+
+/* 첫 번째 그룹은 위쪽 구분선 없음 */
+.sidebar .nav-chapter:first-child {
+    margin-top: 0;
+    padding-top: 4px;
+    border-top: none;
+}
+
+/* 페이지 메뉴 (하위 메뉴, 왼쪽으로 10px 들여쓰기) */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin-left: 10px;
+    width: calc(100% - 10px);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+    color: #64748b;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #edf2fa;
+    color: #263d61;
+}
+
+/* 1차 메뉴와 하위 메뉴 사이 간격 */
+.sidebar .nav-chapter + a {
+    margin-top: 2px;
+}
+
+/* 현재 페이지 메뉴 */
+.sidebar a.active {
+    padding-left: 15px;
+    background: #17243a;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #17243a;
+}
+
+
+/* ===== 5. 패널·푸터 ===== */
+.panel {
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.panel h2 {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 16px 24px;
+    background: #ffffff;           /* 박스 배경 (시각화 박스와 같음) */
+    border: 1px solid #e8edf3;     /* 테두리 (시각화 박스와 같음) */
+    border-radius: 12px;           /* 둥근 모서리 (시각화 박스와 같음) */
+    color: #17243a;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;              /* 12/6: 기본값 → 1.6 (두 줄로 넘어갈 때) */
+}
+
+
+/* ===== 6. 모바일 (760px 이하) ===== */
+@media (max-width: 760px) {
+    .header {
+        padding: 0 18px;
+    }
+
+    .header-info {
+        font-size: 11px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .page-title h1 {
+        font-size: 23px;
+    }
+
+    /* 사이드바는 위쪽 가로 메뉴로 */
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid #e5e9f0;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 14px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar .nav-chapter {
+        flex: 0 0 100%;
+        margin-top: 16px;
+        padding: 10px 8px 6px;
+    }
+
+    .sidebar .nav-chapter:first-child {
+        margin-top: 0;
+        padding-top: 4px;
+    }
+
+    .sidebar a {
+        min-height: 38px;
+        margin-left: 6px;
+        width: calc(100% - 6px);
+        padding: 8px 10px;
+    }
+}
+
+
+/* ===== 7. 통합창(index.html) =====
+   페이지가 index.html 안(iframe)에서 열리면 html에 embedded 클래스가 붙고
+   각 페이지 자체 헤더·사이드바를 숨김. 단독으로 열면 영향 없음 */
+html.embedded .header,
+html.embedded .sidebar {
+    display: none;
+}
+
+html.embedded .layout {
+    min-height: 100vh;
+}
+
+/* 통합창 레이아웃 */
+body.shell {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body.shell .layout {
+    flex: 1;
+    min-height: 0;
+}
+
+body.shell .sidebar {
+    overflow-y: auto;
+}
+
+.shell-frame-wrap {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.shell-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #f4f6fa;
+}
+
+@media (max-width: 760px) {
+    body.shell {
+        height: auto;
+        overflow: visible;
+    }
+
+    .shell-frame-wrap {
+        height: calc(100vh - 70px);
+        flex: none;
+    }
+}
+
+
+/* ===== 8. 페이지 등장 효과 =====
+   12/4: 페이지 전체가 한 번에 올라오던 것을 → 요소가 위에서부터 하나씩 떠오르게 바꿈
+   순서·시간차는 js/reveal.js 가 정함 (rv: 준비, rv-go: 시작, rv-item: 움직일 요소)
+   INTRO보다 훨씬 빠르게: 한 요소 0.5초, 요소 사이 0.06초 */
+@keyframes rvUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+html.rv:not(.rv-go) .main-content {
+    opacity: 0;                         /* 시작 신호 전에는 숨겨 둠 (미리 불러 둔 page1) */
+}
+
+html.rv-go .rv-item {
+    animation: rvUp .5s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--rv-delay, 0ms);
+}
+
+
+/* ===== 9. 요약 페이지(page3~10) 카드 내부 간격 =====
+   - 제목 ↔ 보조설명은 가깝게, 제목 영역 ↔ 차트·표는 넓게, 차트 ↔ 주석은 중간
+   - .main-content 접두어: summary.css·페이지 css보다 우선 적용되도록 함 */
+.main-content .panel {
+    --pn-title-sub: 15px;   /* 제목 ↔ 보조설명 */
+    --pn-head-body: 18px;   /* 제목 영역 ↔ 차트·표·목록 */
+    --pn-body-note: 12px;   /* 차트·표 ↔ 하단 주석 */
+}
+
+.main-content .panel > h2 {
+    margin: 0 0 var(--pn-head-body);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+/* 보조설명이 바로 따라오면 제목과 붙여서 한 묶음으로 */
+.main-content .panel > h2 + .p3s-sub {
+    margin: calc(var(--pn-title-sub) - var(--pn-head-body)) 0 var(--pn-head-body);
+    line-height: 1.55;
+}
+
+.main-content .panel > .p3s-note {
+    margin-top: var(--pn-body-note);
+    line-height: 1.65;
+}
+
+/* 12/4: "이렇게 보세요" 체크포인트 박스 - 옆 패널 높이에 맞춰 항목을 고르게 배치 */
+.panel:has(> .p3s-check) { display: flex; flex-direction: column; }
+.panel > .p3s-check { flex: 1; gap: 0 !important; margin-top: 4px; }
+.panel > .p3s-check li { flex: 1; padding: 14px 4px; border-bottom: 1px solid #f0f3f7; align-items: center; }
+.panel > .p3s-check li:last-child { border-bottom: 0; }
+.panel > .p3s-check li b { margin-bottom: 2px; }
+
+
+/* ===== 10. 스크롤로 페이지 넘기기 게이지 (12/6, js/main.js) =====
+   페이지 맨 아래(위)에서 더 스크롤하면 화면 아래(위) 가운데에 나타나 차오름 */
+.pgnav {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px 12px;
+    border-radius: 999px;
+    background: #17243a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(23, 36, 58, .25);
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+}
+
+.pgnav.up {
+    top: 22px;
+    bottom: auto;
+    transform: translate(-50%, -12px);
+}
+
+.pgnav.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.pgnav-bar {
+    width: 100%;
+    min-width: 140px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .2);
+    overflow: hidden;
+}
+
+.pgnav-bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #8fb3f0;
+    transition: width .12s linear;
+}

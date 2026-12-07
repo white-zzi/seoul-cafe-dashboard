@@ -1,0 +1,220 @@
+/* =========================================================
+   page7.css - 3-3 지도·우선검토 목록 전용 스타일
+   공통 부품(카드·표·막대)은 css/summary.css, 전체 공통은 css/style.css
+   ========================================================= */
+
+#p5Body tr.hl td {
+    background: #eef7f3;
+}
+
+.p5c .nm {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.p5c .nm i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.p5c.pri {
+    background: #e9f5f1;
+    border-color: #bfe3d7;
+}
+
+.p5c.pri .ct,
+.p5c.pri .nm {
+    color: #16856A;
+}
+
+.p5c.dan .ct,
+.p5c.dan .nm {
+    color: #e4263f;
+}
+
+.p5c.dem .ct,
+.p5c.dem .nm {
+    color: #167bee;
+}
+
+.p5c.cau .ct,
+.p5c.cau .nm {
+    color: #c47f00;
+}
+
+.p6r .grp .nm {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.p6r .grp .nm i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.p6r .p4c-row,
+#p6C3Bars .p4c-row {
+    grid-template-columns: 84px 1fr 58px;
+}
+
+.p6t .pill.g {
+    background: #eef1f6;
+    color: #5b6f93;
+}
+
+.p6t .pill.r {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+#p7C2Bars .p4c-row {
+    grid-template-columns: 96px 1fr 50px;
+}
+
+#p7Map {
+    height: 460px;
+    border-radius: 10px;
+    background: #f4f6fa;
+    border: 1px solid #e8edf3;
+}
+
+.p7lab {
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: center;
+    color: #4a5672;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+
+.p7lab b {
+    display: block;
+    font-size: 13px;
+    color: #17243a;
+}
+
+.p7leg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #7b8798;
+    margin-top: 10px;
+}
+
+.p7leg i {
+    width: 22px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.p7list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.p7list li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.p7list .rk {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e9f5f1;
+    color: #16856A;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p7list .nm {
+    font-size: 14px;
+    font-weight: 600;
+    color: #17243a;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.p7list .nm small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8a95a8;
+}
+
+.p7list .v {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: #263247;
+    font-variant-numeric: tabular-nums;
+}
+
+.p7list .v small {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8a95a8;
+}
+
+.p7head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.p7reset {
+    border: 1px solid #d5dce8;
+    background: #fff;
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 12px;
+    color: #5b6f93;
+    cursor: pointer;
+}
+
+.p7reset[hidden] {
+    display: none;
+}
+
+/* 12/4: 지도에서 구를 클릭할 때 생기던 브라우저 기본 노란 테두리(포커스 표시) 없앰.
+   선택 표시는 page7_summary.js의 paintSel이 색으로 대신함 */
+#p7Map path:focus,
+#p7Map path:focus-visible {
+    outline: none;
+}
+
+/* 12/4: 선택한 구의 이름·숫자는 진한 바탕 위에서 잘 보이게 흰 글자 */
+.p7lab.on,
+.p7lab.on b {
+    color: #ffffff;
+    text-shadow: 0 0 3px #17243a, 0 0 3px #17243a;   /* 테두리 선 위에서도 글자가 또렷하게 */
+}

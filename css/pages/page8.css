@@ -1,0 +1,215 @@
+/* =========================================================
+   page8.css - 4-1 상권별 창업 전략 전용 스타일
+   공통 부품(카드·표·막대)은 css/summary.css, 전체 공통은 css/style.css
+   ========================================================= */
+
+.p6r .p4c-row,
+#p6C3Bars .p4c-row {
+    grid-template-columns: 84px 1fr 58px;
+}
+
+.p6t .pill.g {
+    background: #eef1f6;
+    color: #5b6f93;
+}
+
+.p6t .pill.r {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+.p8grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.p8c {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    border-top: 4px solid var(--c);
+}
+
+.p8c .hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;   /* 12/4: 오른쪽 '우선 검토 n곳'이 둥근 상자가 되어 세로 가운데 맞춤 */
+}
+
+.p8c .hd b {
+    font-size: 17px;
+    color: #17243a;
+}
+
+/* 12/4: '.p8c .hd span'(회색 12px 글씨) 규칙 삭제 → 다른 카드와 같은 둥근 상자(.p4c-chip, css/summary.css) 사용 */
+
+.p8c .kw {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c);
+}
+
+.p8c dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 10px;
+    margin: 0;
+    font-size: 12.5px;
+}
+
+.p8c dt {
+    color: #8a95a8;
+}
+
+.p8c dd {
+    margin: 0;
+    text-align: right;
+    color: #263247;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.p8c .st {
+    border-top: 1px solid #f0f3f7;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.p8c .st p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #263247;
+}
+
+.p8c .st p em {
+    font-style: normal;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-right: 6px;
+    background: #eef2f8;
+    color: #5b6f93;
+}
+
+.p8c .cs {
+    margin-top: auto;
+    background: #f7f9fc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #4a5672;
+    line-height: 1.5;
+}
+
+.p8c .cs b {
+    display: block;
+    color: #17243a;
+    font-size: 13.5px;
+}
+
+.p8chk {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.p8chk h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: #17243a;
+}
+
+.p8chk ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.p8chk li {
+    font-size: 13px;
+    color: #263247;
+    line-height: 1.45;
+}
+
+.p8chk li small {
+    display: block;
+    color: #8a95a8;
+    font-size: 12px;
+}
+
+.p8chk li.todo {
+    color: #d6336c;
+}
+
+@media (max-width: 1100px) {
+    .p8grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .p8chk {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 12/4: '창업 형태별로 꼭 볼 것' 카드 여백 - 옆 '이렇게 보세요' 카드와 높이·리듬 맞춤
+   항목이 위에 몰리고 아래가 비던 것을 → 옆 카드 높이만큼 고르게 펼침,
+   열 제목 아래에 옆 카드 같은 연한 구분선 */
+.panel:has(> .p8chk) {
+    display: flex;
+    flex-direction: column;
+}
+
+.p8chk {
+    flex: 1;
+    gap: 24px;
+    margin-top: 4px;
+}
+
+.p8chk > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.p8chk h3 {
+    margin: 0 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.p8chk ul {
+    flex: 1;
+    justify-content: space-around;
+    gap: 12px;
+}
+
+.p8chk li small {
+    margin-top: 2px;
+}
+
+/* 12/6: 전략 카드 안 '개인·프랜차이즈·주의' 라벨 11px → 12px */
+.p8c .st p em {
+    font-size: 12px;
+}
+
+/* 12/6: 전략 카드 묶음 위 설명 줄 */
+.p8grid-sub {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #7b8798;
+}

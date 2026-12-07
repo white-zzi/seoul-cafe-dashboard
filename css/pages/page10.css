@@ -1,0 +1,271 @@
+/* =========================================================
+   page10.css - 4-3 창업비용 전용 스타일
+   공통 부품(카드·표·막대)은 css/summary.css, 전체 공통은 css/style.css
+   ========================================================= */
+
+.p10-tbl th {
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+.p10-tbl td {
+    text-align: center !important;
+    padding: 13px 8px !important;
+    font-size: 15px;
+    color: #5b6577;
+}
+
+.p10-tbl th:first-child,
+.p10-tbl td:first-child {
+    text-align: left !important;
+}
+
+.p10-tbl td.br {
+    font-weight: 700;
+    color: #17243a;
+    white-space: nowrap;
+}
+
+.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-right: 9px;
+    vertical-align: middle;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.p4c-top .bi {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    border-radius: 6px;
+    margin-right: 6px;
+}
+
+.p10-tbl td.br small {
+    font-weight: 500;
+    color: #8a95a8;
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.p10-tbl td.all {
+    font-weight: 800;
+    color: #17243a;
+    font-size: 16px;
+    background: #f5f7fb;
+}
+
+.p10-tbl th.all {
+    background: #f5f7fb;
+    color: #17243a;
+}
+
+.p10-tbl .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+}
+
+.p10-tbl .pill.hi {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+.p10-tbl .pill.lo {
+    background: #e8eef8;
+    color: #2f5aa8;
+}
+
+.p10-tbl sup {
+    color: #d6336c;
+    font-weight: 700;
+    margin-left: 1px;
+}
+
+/* 12/4: 둥근 상자(pill) 안의 별표는 상자 오른쪽 위 모서리 바깥에 붙임
+   (글자 안에 있으면 숫자가 상자 가운데에서 왼쪽으로 밀려 보임) */
+.p10-tbl .pill {
+    position: relative;
+}
+
+.p10-tbl .pill > sup {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    margin-left: 0;
+    line-height: 1;
+}
+
+.p10-tbl td.gap {
+    text-align: left !important;
+    font-size: 13px;
+    color: #4a5672;
+    white-space: nowrap;
+}
+
+.p10-tbl td.gap span {
+    display: inline-block;
+    height: 8px;
+    border-radius: 4px;
+    background: #c9d1de;
+    vertical-align: middle;
+    margin-left: 8px;   /* 12/4: 숫자 → 막대 순서로 바꿈 (숫자 오른쪽에 막대) */
+}
+
+/* 12/4: 권역 차이 열을 동남권 열에서 조금 띄움 (제목 칸과 내용 칸 같이)
+   표 칸 기본 padding에 !important가 있어서 여기도 !important 필요 */
+.p10-tbl th:last-child,
+.p10-tbl td.gap {
+    padding-left: 52px !important;
+}
+
+.p10-tbl th:last-child {
+    text-align: left !important;   /* 제목을 숫자 시작점과 맞춤 */
+}
+
+/* 숫자 칸 너비를 고정해서 막대 시작점이 줄마다 같게 */
+.p10-tbl td.gap b {
+    display: inline-block;
+    min-width: 34px;
+    font-weight: inherit;
+    font-variant-numeric: tabular-nums;
+}
+
+.p10-tbl tr.grp td {
+    border-top: 2px solid #e8edf3;
+}
+
+.p10-base {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 24px;          /* 12/4: 18px 22px → 다른 박스와 같은 24px */
+    margin-bottom: 20px;    /* 12/4: 16px → 다른 카드 묶음과 같은 20px */
+    align-items: center;
+}
+
+.p10-base .scope .lb {
+    font-size: 13px;
+    color: #7b8798;
+    font-weight: 600;
+}
+
+.p10-base .scope .v {
+    font-size: 26px;
+    font-weight: 800;
+    color: #17243a;
+    letter-spacing: -.02em;
+    margin-top: 2px;
+}
+
+.p10-base .scope .v small {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a5672;
+    margin-left: 2px;
+}
+
+.p10-base .scope .d {
+    font-size: 13px;
+    color: #7b8798;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.p10-reg .lb {
+    font-size: 13px;
+    color: #7b8798;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.p10-reg .lb b {
+    color: #17243a;
+}
+
+.p10-reg ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.p10-reg li {
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.p10-reg li b {
+    display: block;
+    font-size: 15px;
+    color: #17243a;
+}
+
+.p10-reg li span {
+    display: block;
+    font-size: 13px;
+    color: #4a5672;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.p10-tbl th small {
+    display: block;
+    font-weight: 500;
+    font-size: 11.5px;
+    color: #8a95a8;
+    margin-top: 2px;
+    white-space: normal;
+    line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+    .p10-base {
+        grid-template-columns: 1fr;
+    }
+
+    .p10-reg ul {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.p10-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #7b8798;
+    margin: -4px 0 10px;
+}
+
+.p10-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: -1px;
+}
+
+.p10-row {
+    grid-template-columns: 52px 1fr 64px !important;
+}
+
+/* 12/6: 표 머리 칸 아래 작은 글씨("104곳" 등) 11.5px → 12px */
+.p10-tbl th small {
+    font-size: 12px;
+}

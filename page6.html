@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>후보 구성·특성 | 서울시 카페 창업 전략 대시보드</title>
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+    <link rel="stylesheet" href="css/pages/page6.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html" class="active">6. 후보 구성·특성</a>
+                <a href="page7.html">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html">8. 상권별 창업 전략</a>
+                <a href="page9.html">9. 브랜드 비교·결론</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">CANDIDATE PROFILE</p>
+                <h1>좋은 상권일수록 <span style="color:#d6336c">경쟁도 세다</span></h1>
+                <p>후보 561곳의 경쟁 수준·상권 종류·위험 신호 (2025)</p>
+            </section>
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">우선 검토형의 고경쟁 비율</p><span class="p4c-chip" id="p6C1Chip"></span>
+                    </div>
+                    <p class="big red" id="p6C1">-</p>
+                    <p class="p4c-cap">유형별 고경쟁 상권 비율</p>
+                    <div class="p4c-bars" id="p6C1Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">우선 검토형 중 발달상권</p><span class="p4c-chip" id="p6C2Chip"></span>
+                    </div>
+                    <p class="big blue" id="p6C2">-</p>
+                    <p class="p4c-cap">상권 종류별 우선 검토형 수</p>
+                    <div class="p4c-bars" id="p6C2Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">우선 검토형의 위험 신호</p><span class="p4c-chip" id="p6C3Chip"></span>
+                    </div>
+                    <p class="big" id="p6C3" style="color:var(--dan-text)">-</p>
+                    <p class="p4c-cap">카페 폐업은 낮지만 주변 외식업 폐업이 높은 곳</p>
+                    <div class="p4c-bars" id="p6C3Bars"></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>유형별 경쟁 수준</h2>
+                    <p class="p3s-sub">매출 높은 유형(우선·위험)은 4곳 중 3곳 이상이 고경쟁</p>
+                    <div class="p3s-chart"><canvas id="p6CompChart"></canvas></div>
+                </article>
+                <article class="panel">
+                    <h2>우선 검토 상권, 종류별로 보면</h2>
+                    <p class="p3s-sub">매출은 점포당 분기 매출 중앙값, 폐업·프랜차이즈는 집계 비율</p>
+                    <table class="p3s-table p6-summary-table">
+                        <thead>
+                            <tr>
+                                <th>상권 종류</th>
+                                <th>상권 수</th>
+                                <th>매출</th>
+                                <th>평균 점포</th>
+                                <th>폐업비율</th>
+                                <th>프랜차이즈</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p6Body"></tbody>
+                    </table>
+                    <p class="p3s-note" style="margin-top:12px">관광특구는 5곳뿐이라 수치를 일반화하기 어렵습니다.</p>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>유형별 위험 신호</h2>
+                    <p class="p3s-sub">신호가 있는 상권 비율 · 빈칸은 해당 유형에서 보지 않는 신호</p>
+                    <table class="p3s-table p6t">
+                        <thead>
+                            <tr>
+                                <th>유형</th>
+                                <th>외식업 위축</th>
+                                <th>수요 감소</th>
+                                <th>복합 위험</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p6Risk"></tbody>
+                    </table>
+                    <p class="p3s-note" style="margin-top:12px">- 신호가 없다고 안전하다는 뜻은 아닙니다.</p>
+                </article>
+                <article class="panel">
+                    <h2>창업 예정자라면 이렇게 보세요</h2>
+                    <ul class="p3s-check">
+                        <li><span class="n">1</span><span><b>좋은 상권엔 경쟁자가 이미 있음</b><small id="p6Chk1"></small></span>
+                        </li>
+                        <li><span class="n">2</span><span><b>발달상권부터 보되 골목도 놓치지 않기</b><small id="p6Chk2"></small></span>
+                        </li>
+                        <li><span class="n">3</span><span><b>주변 식당가 분위기도 확인</b><small id="p6Chk3"></small></span></li>
+                    </ul>
+                </article>
+            </section>
+
+            <p class="p3s-note">
+                경쟁 수준은 상권 내 카페 점포 수 기준 분류이며, 후보 선정 조건 때문에 저경쟁 후보는 없습니다.
+                위험 신호: 외식업 위축 = 카페 폐업은 낮은데 외식업 폐업이 높은 상권, 수요 감소 우려 = 직장인구가 줄어든 상권, 복합 위험 = 카페·외식업 폐업이 모두 높고 직장인구도 줄어든
+                상권.
+                원래 차트와 지표 선택·상세 표는 <a href="page6_detail.html">상세 페이지</a>에 그대로 있습니다.
+            </p>
+
+            <footer>
+                출처: 서울 열린데이터광장 골목상권분석정보(서울시 상권분석서비스) 추정매출-상권·점포-상권(커피-음료·외식업·교육서비스업), 2024–2025 · 팀 가공
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Chart.js (버전 고정) -->
+    <script src="js/offline-data.js"></script>
+    <script src="vendor/chartjs/chart.umd.js"></script>
+
+    <!-- 프로젝트 JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/pages/page6_summary.js"></script>
+
+</body>
+
+</html>

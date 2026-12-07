@@ -1,0 +1,107 @@
+/* =========================================================
+   page6.css - 3-2 후보 구성·특성 전용 스타일
+   공통 부품(카드·표·막대)은 css/summary.css, 전체 공통은 css/style.css
+   ========================================================= */
+
+/* summary.css 공통값 덮어쓰기 */
+.p3s-table th {
+    padding: 12px 10px;
+}
+
+/* summary.css 공통값 덮어쓰기 */
+.p3s-table td {
+    padding: 16px 10px;
+}
+
+#p5Body tr.hl td {
+    background: var(--pri-bg);
+}
+
+.p5c.dan {
+    background: var(--dan-bg);
+    border-color: var(--dan-line);
+}
+
+.p5c.dan .ct,
+.p5c.dan .nm {
+    color: var(--dan-text);
+}
+
+.p5c.cau {
+    background: var(--cau-bg);
+    border-color: var(--cau-line);
+}
+
+.p5c.cau .ct,
+.p5c.cau .nm {
+    color: var(--cau-text);
+}
+
+.p6r .p4c-row,
+#p6C3Bars .p4c-row {
+    grid-template-columns: 84px 1fr 58px;
+}
+
+.p6-summary-table th,
+.p6-summary-table td {
+    text-align: center;
+    box-sizing: border-box;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.p6t td,
+.p6t th {
+    text-align: center !important;
+}
+
+.p6t td:first-child,
+.p6t th:first-child {
+    text-align: left !important;
+}
+
+.p6t .pill {
+    display: inline-block;
+    min-width: 52px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.p6t .pill.o {
+    background: #fef3e0;
+    color: #b86e00;
+}
+
+.p6t .pill.g {
+    background: #eef1f6;
+    color: #5b6f93;
+}
+
+.p6t .pill.r {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+.p6t .no {
+    color: #c3cad6;
+}
+
+.p6t td small {
+    color: #8a95a8;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+/* Page 6 우선 검토 상권 종류별 표 전체 가운데 정렬 */
+.p6-summary-table {
+    position: relative;
+    top: 6px;
+    width: 100%;
+    margin-left: 0;
+}
+
+.p6-summary-table + .p3s-note {
+    transform: translateY(20px);
+}

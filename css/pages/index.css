@@ -1,0 +1,315 @@
+/* =========================================================
+   index.css - 통합창(index.html): INTRO·대시보드 전환, 사이드바 아코디언 전용 스타일
+   전체 공통은 css/style.css
+   ========================================================= */
+
+/* ── INTRO ↔ 대시보드: 대시보드가 아래에서 올라와 인트로를 덮음 (인트로는 그대로 둠) ── */
+#introFrame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 1;
+    transition: visibility 0s;
+}
+
+#dashStage {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f4f6fa;
+    will-change: transform;
+    transition: transform .8s cubic-bezier(.22, .7, .2, 1), visibility 0s;
+}
+
+/* INTRO 상태: 대시보드는 화면 아래에 대기 */
+body.intro-full #dashStage {
+    transform: translate3d(0, 100%, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .8s cubic-bezier(.22, .7, .2, 1), visibility 0s linear .8s;
+}
+
+/* 대시보드가 다 덮은 뒤에는 INTRO 화면을 더 그리지 않음 */
+body:not(.intro-full) #introFrame {
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear .8s;
+}
+
+/* 스크롤을 따라 올라오는 동안에는 손가락·휠에 바로 붙어서 움직임 */
+body.dragging #dashStage {
+    transition: none !important;
+}
+
+/* 첫 로딩 때는 전환 효과 없이 바로 제자리에 */
+body.no-anim #dashStage,
+body.no-anim #introFrame {
+    transition: none !important;
+}
+
+@media (max-width: 760px) {
+    #dashStage {
+        overflow-y: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #introFrame,
+    #dashStage,
+    body.intro-full #dashStage {
+        transition: none;
+    }
+}
+
+/* 헤더 로고 링크: 글자 모양은 그대로, 누를 수 있게 */
+.logo-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.logo-link:hover {
+    opacity: .8;
+}
+
+/* 아코디언 메뉴 */
+#shellNav .nav-group .nav-chapter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+#shellNav .nav-group:first-child .nav-chapter {
+    margin-top: 0;
+}
+
+#shellNav .nav-group .nav-chapter:hover {
+    opacity: .75;
+}
+
+#shellNav .nav-group .nav-chapter::after {
+    content: "▾";
+    font-size: 11px;
+}
+
+#shellNav .nav-group.open .nav-chapter::after {
+    content: "▴";
+}
+
+#shellNav .nav-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+}
+
+#shellNav .nav-group.open .nav-sub {
+    grid-template-rows: 1fr;
+}
+
+#shellNav .nav-sub-inner {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* 대시보드 등장 연출 */
+@keyframes dashFadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes dashFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body.dash-enter .header {
+    animation: dashFadeDown .7s ease both;
+}
+
+body.dash-enter .sidebar h2 {
+    animation: dashFadeLeft .6s ease both;
+}
+
+body.dash-enter #shellNav .nav-group {
+    animation: dashFadeLeft .6s ease both;
+}
+
+body.dash-enter #shellNav .nav-group:nth-child(1) {
+    animation-delay: .15s;
+}
+
+body.dash-enter #shellNav .nav-group:nth-child(2) {
+    animation-delay: .3s;
+}
+
+body.dash-enter #shellNav .nav-group:nth-child(3) {
+    animation-delay: .45s;
+}
+
+body.dash-enter #shellNav .nav-group:nth-child(4) {
+    animation-delay: .6s;
+}
+
+
+/* =========================================================
+   12/4: 사이드바 디테일 다듬기
+   - 1차 메뉴: 회색 작은 글씨 → 번호 동그라미 + 진한 글씨, 펼친 메뉴는 남색
+   - ▾▴ 글자 화살표 → 얇은 꺾쇠(⌄)가 펼칠 때 돌아감
+   - 하위 메뉴: 앞의 '- ' 대신 왼쪽 세로선(트리 느낌), 현재 페이지는 진한 덩어리 대신
+     연한 남색 바탕 + 남색 글씨 + 세로선 강조
+   ========================================================= */
+#shellNav {
+    gap: 4px;
+}
+
+#shellNav .nav-group .nav-chapter {
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 12px;
+    border-top: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a5672;
+    transition: background .2s, color .2s;
+}
+
+#shellNav .nav-group .nav-chapter:hover {
+    opacity: 1;
+    background: #f4f6fa;
+    color: #17243a;
+}
+
+#shellNav .nav-no {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #eef1f6;
+    color: #7b8798;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s, color .2s;
+}
+
+#shellNav .nav-name {
+    flex: 1;
+}
+
+/* 꺾쇠 화살표 */
+#shellNav .nav-group .nav-chapter::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    opacity: .55;
+    transition: transform .3s ease;
+}
+
+#shellNav .nav-group.open .nav-chapter::after {
+    content: "";
+    transform: translateY(2px) rotate(-135deg);
+}
+
+/* 펼친 1차 메뉴 */
+#shellNav .nav-group.open .nav-chapter {
+    color: #17243a;
+}
+
+#shellNav .nav-group.open .nav-no {
+    background: #2f5aa8;
+    color: #fff;
+}
+
+/* 하위 메뉴: 번호 동그라미 아래로 이어지는 세로선 */
+#shellNav .nav-sub-inner {
+    gap: 2px;
+    margin-left: 22px;
+    padding-left: 12px;
+    background: linear-gradient(#eef1f6, #eef1f6) no-repeat 0 0 / 2px 100%;   /* 세로선 */
+}
+
+/* 펼쳤을 때만 위아래 여백 (접힌 메뉴 사이가 벌어지지 않게) */
+#shellNav .nav-sub {
+    transition: grid-template-rows .3s ease, margin .3s ease;
+}
+
+#shellNav .nav-group.open .nav-sub {
+    margin: 4px 0 8px;
+}
+
+#shellNav .nav-sub-inner a {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    box-shadow: none;
+}
+
+#shellNav .nav-sub-inner a:hover {
+    background: #f4f6fa;
+    color: #17243a;
+}
+
+#shellNav .nav-sub-inner a.active {
+    padding-left: 12px;
+    background: #edf2fa;
+    color: #2f5aa8;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+/* 현재 페이지 표시: 세로선 위에 남색 막대 */
+#shellNav .nav-sub-inner a.active::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: #2f5aa8;
+}
+
+/* 좁은 화면(760px 이하): 메뉴 그룹이 옆으로 흩어지지 않게 위아래로 쌓음 */
+@media (max-width: 760px) {
+    #shellNav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+}

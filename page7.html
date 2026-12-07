@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지도·우선검토 목록 | 서울시 카페 창업 전략 대시보드</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+    <link rel="stylesheet" href="css/pages/page7.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html">6. 후보 구성·특성</a>
+                <a href="page7.html" class="active">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html">8. 상권별 창업 전략</a>
+                <a href="page9.html">9. 브랜드 비교·결론</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">MAP & PRIORITY LIST</p>
+                <h1>우선 검토 상권은 <span id="p7TopH" style="color:#16856A">-</span>에 몰려 있다</h1>
+                <p>우선 검토형 163곳이 어느 구에 있는지, 어디부터 보면 좋은지 (2025)</p>
+            </section>
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">우선 검토 최다 구</p><span class="p4c-chip" id="p7C1Chip"></span>
+                    </div>
+                    <p class="big" id="p7C1" style="color:#16856A">-</p>
+                    <p class="p4c-cap">구별 우선 검토 상권 수 (상위 5)</p>
+                    <div class="p4c-bars" id="p7C1Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">상위 3개 구 비중</p><span class="p4c-chip" id="p7C2Chip"></span>
+                    </div>
+                    <p class="big blue" id="p7C2">-</p>
+                    <p class="p4c-cap" id="p7C2Cap"></p>
+                    <div class="p4c-bars" id="p7C2Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">매출 1위 (점포 20개+)</p><span class="p4c-chip" id="p7C3Chip"></span>
+                    </div>
+                    <p class="big" id="p7C3" style="color:#17243a;font-size:26px">-</p>
+                    <p class="p4c-cap" id="p7C3Cap"></p>
+                    <div class="p4c-bars" id="p7C3Bars"></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>구별 우선 검토 상권 수</h2>
+                    <p class="p3s-sub">진할수록 우선 검토 상권이 많은 구 · 구를 누르면 오른쪽 목록이 그 구로 바뀜</p>
+                    <div id="p7Map"></div>
+                    <div class="p7leg" id="p7Leg"></div>
+                </article>
+                <article class="panel">
+                    <div class="p7head">
+                        <h2 id="p7ListTitle">우선 검토 상권 TOP 10</h2><button class="p7reset" id="p7Reset" hidden>전체
+                            보기</button>
+                    </div>
+                    <p class="p3s-sub">점포 20개 이상 상권만, 점포당 분기 매출 높은 순 (단위: 만원)</p>
+                    <ul class="p7list" id="p7List"></ul>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>구별로 보면</h2>
+                    <p class="p3s-sub">우선 검토 상권이 많은 구 순서 · 전체 후보 중 우선 검토 비율</p>
+                    <table class="p3s-table">
+                        <thead>
+                            <tr>
+                                <th>구</th>
+                                <th>우선 검토</th>
+                                <th>전체 후보</th>
+                                <th>우선 비율</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p7GuBody"></tbody>
+                    </table>
+                </article>
+                <article class="panel">
+                    <h2>창업 예정자라면 이렇게 보세요</h2>
+                    <ul class="p3s-check">
+                        <li><span class="n">1</span><span><b>관심 구부터 눌러 보기</b><small id="p7Chk1"></small></span></li>
+                        <li><span class="n">2</span><span><b>후보가 많아도 우선 비율은 다름</b><small id="p7Chk2"></small></span>
+                        </li>
+                        <li><span class="n">3</span><span><b>작은 상권은 숫자가 흔들림</b><small id="p7Chk3"></small></span></li>
+                    </ul>
+                </article>
+            </section>
+
+            <p class="p3s-note">
+                구 배정은 상권 경계가 가장 많이 겹치는 자치구 기준(경계: 통계청 2013, github.com/southkorea/seoul-maps)입니다.
+                매출은 점포당 분기 매출(2025), 폐업비율 = 연간 폐업 점포 수 ÷ 분기별 점포 수 합계.
+                후보 561곳 경계 지도, 특수상권 표시, 검색·정렬 목록은 <a href="page7_detail.html">상세 페이지</a>에 그대로 있습니다.
+            </p>
+
+            <footer>
+                출처: 서울 열린데이터광장 골목상권분석정보(서울시 상권분석서비스) 추정매출·점포·영역-상권, 2025 · 자치구 경계 southkorea/seoul-maps(통계청 2013) · 팀 가공
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/offline-data.js"></script>
+
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/pages/page7_summary.js"></script>
+
+</body>
+
+</html>

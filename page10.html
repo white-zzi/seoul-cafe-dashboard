@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>창업비용 | 서울시 카페 창업 전략 대시보드</title>
+
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+    <link rel="stylesheet" href="css/pages/page10.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html">6. 후보 구성·특성</a>
+                <a href="page7.html">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html">8. 상권별 창업 전략</a>
+                <a href="page9.html">9. 브랜드 비교·결론</a>
+                <a href="page10.html" class="active">10. 창업비용</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">STARTUP COST</p>
+                <h1>저가 브랜드 10평도 <span style="color:#d6336c">1억 원은 넘는다</span></h1>
+                <p>서울 발달상권 104곳 기준 초기비용 = 본사 비용 + 보증금 + 권리금 (월세·운영자금 별도, 매물 호가 기준)</p>
+            </section>
+
+            <section class="p10-base">
+                <div class="scope">
+                    <div class="lb">분석 범위</div>
+                    <div class="v">발달상권 104곳</div>
+                </div>
+                <div class="p10-reg">
+                    <ul id="p10Regions"></ul>
+                </div>
+            </section>
+
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k"><span class="bi" style="background:#FFD300;color:#3E2723">M</span><span class="bi"
+                                style="background:#FFE100;color:#1D3C8F;margin-left:-2px">빽</span><span class="bi"
+                                style="background:#FFC600;color:#111;margin-left:-2px">C</span>저가 브랜드 · 10평</p><span
+                            class="p4c-chip" id="p10C1Chip"></span>
+                    </div>
+                    <p class="big" id="p10C1" style="color:var(--br-mega-text)">-</p>
+                    <p class="p4c-cap">메가MGC·빽다방·컴포즈 전체 기준 (막대는 메가MGC 권역별)</p>
+                    <div class="p4c-bars" id="p10C1Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k"><span class="bi" style="background:#1B2D6B;color:#fff">E</span>이디야 · 20평</p><span
+                            class="p4c-chip" id="p10C2Chip"></span>
+                    </div>
+                    <p class="big" id="p10C2" style="color:var(--br-ediya-text)">-</p>
+                    <p class="p4c-cap">권역 간 차이가 가장 작은 브랜드</p>
+                    <div class="p4c-bars" id="p10C2Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k"><span class="bi" style="background:#D7001F;color:#fff">T</span>투썸 · 45평</p><span
+                            class="p4c-chip" id="p10C3Chip"></span>
+                    </div>
+                    <p class="big" id="p10C3" style="color:var(--br-twosome-text)">-</p>
+                    <p class="p4c-cap">본사 비용만 3.1억, 저가 브랜드의 약 4배</p>
+                    <div class="p4c-bars" id="p10C3Bars"></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>브랜드별 초기비용 구성</h2>
+                    <p class="p3s-sub">발달상권 전체 중앙값 기준. 개인 카페 본사 비용은 추정 범위(4,000만~6,000만)</p>
+                    <div class="p3s-chart"><canvas id="p10StackChart"></canvas></div>
+                </article>
+                <article class="panel">
+                    <h2>권역별 자리 비용 (1층 10~15평)</h2>
+                    <p class="p3s-sub">매물 호가 중앙값. 권리금은 도심권이 가장 높고 서남권이 가장 낮음</p>
+                    <div class="p3s-chart"><canvas id="p10SiteChart"></canvas></div>
+                </article>
+            </section>
+
+            <section class="panel" style="margin-bottom:20px">
+                <h2>권역 × 브랜드 총 초기비용</h2>
+                <p class="p3s-sub">본사 비용 + 보증금 + 권리금 (각 브랜드 기준 평수의 매물 중앙값)</p>
+                <div class="p10-legend"><span><i style="background:#fdecef;border:1px solid #d6336c"></i>브랜드별 가장 비싼
+                        권역</span><span><i style="background:#e8eef8;border:1px solid #2f5aa8"></i>가장 싼 권역</span><span>권역
+                        차이 = 가장 비싼 곳 − 가장 싼 곳</span></div>
+                <div style="overflow-x:auto">
+                    <table class="p3s-table p10-tbl">
+                        <thead id="p10Head"></thead>
+                        <tbody id="p10Body"></tbody>
+                    </table>
+                </div>
+                <p class="p3s-note" id="p10Star"></p>
+            </section>
+
+            <footer>
+                출처: 공정거래위원회 가맹사업거래 정보공개서(2025.12~2026.11 등록분), 네모 상가 매물(2026.12.4 조사)
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Chart.js (버전 고정) -->
+    <script src="js/offline-data.js"></script>
+    <script src="vendor/chartjs/chart.umd.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/countup.js"></script>
+    <script src="js/pages/page10_summary.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>브랜드 비교·결론 | 서울시 카페 창업 전략 대시보드</title>
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/summary.css">
+    <link rel="stylesheet" href="css/pages/page9.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">SEOUL COFFEE DATA</div>
+        <div class="header-info">2024–2025 서울시 상권 분석</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>대시보드</h2>
+
+            <nav>
+                <span class="nav-chapter">1. 시장</span>
+                <a href="page1.html">1. 시장 현황</a>
+                <a href="page2.html">2. 점포·개폐업 변화</a>
+                <span class="nav-chapter">2. 영향 요인</span>
+                <a href="page3.html">3. 경쟁·매출수준 영향</a>
+                <a href="page4.html">4. 인구·통계 분석</a>
+                <span class="nav-chapter">3. 후보 상권</span>
+                <a href="page5.html">5. 후보 상권 분류</a>
+                <a href="page6.html">6. 후보 구성·특성</a>
+                <a href="page7.html">7. 지도·우선검토 목록</a>
+                <span class="nav-chapter">4. 전략</span>
+                <a href="page8.html">8. 상권별 창업 전략</a>
+                <a href="page9.html" class="active">9. 브랜드 비교·결론</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="page-title" id="overview">
+                <p class="eyebrow">BRAND & CONCLUSION</p>
+                <h1>매출은 <span style="color:var(--br-twosome-text)">투썸</span>, 확장은 <span style="color:var(--br-mega-text)">메가</span></h1>
+                <p>주요 커피 프랜차이즈 5곳 비교와 분석 최종 결론 (2025, 전국 기준)</p>
+            </section>
+
+            <section class="p3s-cards">
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">평균매출 1위 · 투썸</p><span class="p4c-chip" id="p9C1Chip"></span>
+                    </div>
+                    <p class="big" id="p9C1" style="color:var(--br-twosome-text)">-</p>
+                    <p class="p4c-cap">가맹점 1곳당 연 평균매출</p>
+                    <div class="p4c-bars" id="p9C1Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">가맹점 1위 · 메가MGC</p><span class="p4c-chip" id="p9C2Chip"></span>
+                    </div>
+                    <p class="big" id="p9C2" style="color:var(--br-mega-text)">-</p>
+                    <p class="p4c-cap">가맹점 수 (2025)</p>
+                    <div class="p4c-bars" id="p9C2Bars"></div>
+                </article>
+                <article class="p3s-card">
+                    <div class="p4c-top">
+                        <p class="k">유일한 감소 · 이디야</p><span class="p4c-chip" id="p9C3Chip"></span>
+                    </div>
+                    <p class="big" id="p9C3" style="color:var(--br-ediya-text)">-</p>
+                    <p class="p4c-cap">가맹점 수 전년 대비 증감 (2024 → 2025)</p>
+                    <div class="p4c-bars" id="p9C3Bars"></div>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>5년간 가맹점 수 변화</h2>
+                    <p class="p3s-sub">메가·컴포즈는 2021년보다 3배 이상, 이디야는 감소 (2023년 메가·투썸은 자료 없음)</p>
+                    <div class="p3s-chart"><canvas id="p9HistChart"></canvas></div>
+                </article>
+                <article class="panel">
+                    <h2>브랜드 한눈에 비교</h2>
+                    <p class="p3s-sub">평균매출은 가맹점 1곳당 연 매출(전국), 증감은 2024년 대비</p>
+                    <table class="p3s-table">
+                        <thead>
+                            <tr>
+                                <th>브랜드</th>
+                                <th>가맹점</th>
+                                <th>증감</th>
+                                <th>평균매출</th>
+                                <th>증감률</th>
+                            </tr>
+                        </thead>
+                        <tbody id="p9Body"></tbody>
+                    </table>
+                </article>
+            </section>
+
+            <section class="p3s-grid">
+                <article class="panel">
+                    <h2>분석 결론 다섯 줄</h2>
+                    <ul class="p9con" id="p9Con"></ul>
+                </article>
+                <article class="panel">
+                    <h2>창업까지 7단계</h2>
+                    <p class="p3s-sub">1~5단계는 이 대시보드로, 6~7단계는 현장 조사로</p>
+                    <ol class="p9flow" id="p9Flow"></ol>
+                </article>
+            </section>
+
+            <p class="p3s-note">
+                브랜드 수치는 전국 기준 연간 가맹사업 자료이며 서울 상권 추정매출과 직접 비교할 수 없습니다. 평균매출은 천 원 단위 원본값을 억 원으로 환산했으며, 단위는 공식 정의서 확인이
+                필요합니다.
+                브랜드별 연도 선택 차트와 시사점 14개 전체는 <a href="page9_detail.html">상세 페이지</a>에 그대로 있습니다.
+            </p>
+
+            <footer>
+                출처: 공정거래위원회 가맹사업정보 공공데이터(공공데이터포털), 2021–2025 전국 · 결론 수치는 서울 열린데이터광장 골목상권분석정보(서울시 상권분석서비스)
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Chart.js (버전 고정) -->
+    <script src="js/offline-data.js"></script>
+    <script src="vendor/chartjs/chart.umd.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/pages/page9_summary.js"></script>
+
+</body>
+
+</html>

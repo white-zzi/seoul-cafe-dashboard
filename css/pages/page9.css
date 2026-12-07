@@ -1,0 +1,155 @@
+/* =========================================================
+   page9.css - 4-2 브랜드 비교·결론 전용 스타일
+   공통 부품(카드·표·막대)은 css/summary.css, 전체 공통은 css/style.css
+   ========================================================= */
+
+.p5c.pri {
+    background: #e9f5f1;
+    border-color: #bfe3d7;
+}
+
+.p5c.pri .ct,
+.p5c.pri .nm {
+    color: #16856A;
+}
+
+.p6r .p4c-row,
+#p6C3Bars .p4c-row {
+    grid-template-columns: 84px 1fr 58px;
+}
+
+.p6t .pill.g {
+    background: #eef1f6;
+    color: #5b6f93;
+}
+
+.p6t .pill.r {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+.p9c-row {
+    grid-template-columns: 72px 1fr 58px !important;
+}
+
+.p9con {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.p9con li {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 12px;
+    align-items: baseline;
+}
+
+.p9con .num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2f5aa8;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.p9con .num.red {
+    color: #d6336c;
+}
+
+.p9con b {
+    display: block;
+    font-size: 15px;
+    color: #17243a;
+}
+
+.p9con small {
+    display: block;
+    font-size: 13px;
+    color: #7b8798;
+    margin-top: 2px;
+}
+
+.p9flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.p9flow li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    position: relative;
+}
+
+.p9flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 34px;
+    bottom: -6px;
+    width: 2px;
+    background: #e8eef8;
+}
+
+.p9flow .n {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e8eef8;
+    color: #2f5aa8;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p9flow li.field .n {
+    background: #fdecef;
+    color: #d6336c;
+}
+
+.p9flow b {
+    display: block;
+    font-size: 14px;
+    color: #17243a;
+}
+
+.p9flow small {
+    display: block;
+    font-size: 12.5px;
+    color: #7b8798;
+}
+
+/* 12/4: '분석 결론 다섯 줄' 카드 여백 - 옆 '창업까지 7단계' 카드 높이에 맞춰 다섯 줄을 고르게 펼치고
+   줄 사이에 연한 가로선 ('이렇게 보세요' 체크포인트 카드와 같은 방식). 7단계 카드 높이는 그대로 */
+.panel:has(> .p9con) {
+    display: flex;
+    flex-direction: column;
+}
+
+.p9con {
+    flex: 1;
+    gap: 0;
+    margin-top: 4px;
+}
+
+.p9con li {
+    flex: 1;
+    align-items: center;
+    padding: 12px 4px;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.p9con li:last-child {
+    border-bottom: 0;
+}

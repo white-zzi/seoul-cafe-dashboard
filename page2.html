@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개폐업 현황 | 서울시 카페 창업 전략 대시보드</title>
+    <script src="js/embed.js"></script>
+    <script src="js/reveal.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/page2.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <main class="main-content">
+
+            <!-- ===== 인트로 슬라이드 3: 개폐업 현황 (index.html 삽입용 조각) =====
+     과포화 슬라이드(slide-saturation.html) 다음 장. 클래스는 모두 oc- 로 시작해 cv-·wf-·sx- 와 충돌하지 않습니다. JS 없음.
+     왼쪽: 국세청 국세통계 연도별 폐업 사업자 수(전국·전 업종).
+     오른쪽: 서울 골목상권분석정보 커피-음료(CS100010) — 재정 자료 jj_21_type_openclose.json(상권유형 4개 합계),
+             jj_09_quarterly_store.json, jj_10_annual_store.json.
+     전국·서울 수치는 범위와 단위가 달라 같은 축에 올리지 않습니다. -->
+            <section class="oc" id="openclose">
+                <div class="oc-in">
+                    <div>
+                        <p class="oc-eyebrow">개업보다 폐업이 많은 시장</p>
+                        <h1 class="oc-h">폐업 100만 시대, <em>‘코로나’ 때보다 어렵다!</em></h1>
+                        <p class="oc-lede">전국 폐업은 코로나 때보다 늘었고, 서울 카페도 2년 연속 폐업이 개업보다 많았습니다.</p>
+                    </div>
+                    <div class="oc-grid">
+                        <!-- 왼쪽: 전국 -->
+                        <article class="oc-panel"
+                            aria-label="전국 연도별 폐업 사업자 수: 2020년 895,379명, 2021년 885,173명, 2022년 867,292명, 2023년 986,487명, 2024년 1,008,282명">
+                            <!-- 12/6: 제목을 실제 데이터(국세청 전국·전 업종 폐업 사업자 수)에 맞게 -->
+                            <p class="oc-k">
+                                <span>전국 · 폐업 사업자 수</span>
+                                <span class="tag">전 업종 참고</span>
+                            </p>
+                            <!-- 12/4: 설명 줄을 그래프 아래 → 제목 바로 아래로 (다른 페이지 카드와 같은 순서) -->
+                            <p class="oc-sub">2020년보다 <b>약 11만 명 증가</b></p>
+                            <p class="oc-big"><b data-count>100.8만</b><span class="unit">명</span></p>
+                            <ul class="oc-vbars">
+                                <li class="oc-vb covid" style="--h:88.8%"><span class="v">89.5만</span>
+                                    <div class="b"></div>
+                                </li>
+                                <li class="oc-vb covid" style="--h:87.8%"><span class="v">88.5만</span>
+                                    <div class="b"></div>
+                                </li>
+                                <li class="oc-vb" style="--h:86.0%"><span class="v">86.7만</span>
+                                    <div class="b"></div>
+                                </li>
+                                <li class="oc-vb" style="--h:97.8%"><span class="v">98.6만</span>
+                                    <div class="b"></div>
+                                </li>
+                                <li class="oc-vb hot" style="--h:100%"><span class="v">100.8만</span>
+                                    <div class="b"></div>
+                                </li>
+                            </ul>
+                            <ul class="oc-yrs">
+                                <li>2020<small>코로나</small></li>
+                                <li>2021<small>코로나</small></li>
+                                <li>2022</li>
+                                <li>2023</li>
+                                <li>2024</li>
+                            </ul>
+                        </article>
+
+                        <!-- 오른쪽: 서울 카페 -->
+                        <article class="oc-panel"
+                            aria-label="서울 커피-음료 개업 폐업: 2024년 개업 3,899 폐업 4,153, 2025년 개업 2,985 폐업 3,650. 분기별 전체 점포수 2024년 1분기 23,450개에서 2025년 4분기 22,356개로 감소">
+                            <p class="oc-k">우리 시장 · 서울 커피-음료 점포<span class="tag">우리 분석 데이터</span></p>
+                            <p class="oc-unit">단위: 곳 (개업·폐업 점포 수)</p>
+                            <div class="oc-pairs">
+                                <div class="oc-pair">
+                                    <span class="yr">2024년</span>
+                                    <div class="oc-hrow"><span class="l">개업</span>
+                                        <div class="oc-htrack">
+                                            <div class="oc-hb open" style="--w:93.9%"><span>3,899</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="oc-hrow"><span class="l">폐업</span>
+                                        <div class="oc-htrack">
+                                            <div class="oc-hb close" style="--w:100%"><span>4,153</span></div>
+                                        </div>
+                                    </div>
+                                    <span class="oc-net">- 폐업이 개업보다 <b>254</b>곳 많음</span>
+                                </div>
+                                <div class="oc-pair">
+                                    <span class="yr">2025년</span>
+                                    <div class="oc-hrow"><span class="l">개업</span>
+                                        <div class="oc-htrack">
+                                            <div class="oc-hb open" style="--w:71.9%"><span>2,985</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="oc-hrow"><span class="l">폐업</span>
+                                        <div class="oc-htrack">
+                                            <div class="oc-hb close" style="--w:87.9%"><span>3,650</span></div>
+                                        </div>
+                                    </div>
+                                    <span class="oc-net">- 폐업이 개업보다 <b>665</b>곳 많음</span>
+                                </div>
+                            </div>
+
+                            <div class="oc-trend">
+                                <div class="oc-trend-h">
+                                    <p class="t">분기별 전체 점포수</p>
+                                    <!-- 12/4: 요약 줄을 제목 바로 아래로 (다른 페이지 카드와 같은 순서) -->
+                                    <p class="oc-sub">연평균 23,283 → 22,601개 <b class="neg">−2.9%</b></p>
+                                </div>
+                                <svg class="oc-svg" viewBox="2.3 0 480 140" preserveAspectRatio="xMidYMid meet" role="img"
+                                    aria-label="2024년 1분기 23,450개에서 2025년 4분기 22,356개까지 8분기 연속 감소">
+                                    <line class="grid" x1="50" x2="470" y1="23.1" y2="23.1" />
+                                    <line class="grid" x1="50" x2="470" y1="58.9" y2="58.9" />
+                                    <line class="grid" x1="50" x2="470" y1="94.6" y2="94.6" />
+                                    <!-- 12/4: ㄴ자 축 (다른 페이지 차트와 통일). 세로축은 0이 아니라 22,000대부터라 바닥선은 마지막 점 바로 아래에 둠 -->
+                                    <line class="axis" x1="50" x2="50" y1="10" y2="116" />
+                                    <line class="axis" x1="50" x2="470" y1="116" y2="116" />
+
+                                    <text class="ax" x="42" y="10" text-anchor="end">(개)</text>
+                                    <text class="ax" x="42" y="26.5" text-anchor="end">23,500</text>
+                                    <text class="ax" x="42" y="62.3" text-anchor="end">23,000</text>
+                                    <text class="ax" x="42" y="98" text-anchor="end">22,500</text>
+                                    <polyline class="ln"
+                                        points="60,26.7 117,29.6 174,42.3 231,55.9 288,70.7 345,79.8 402,94.2 459,104.9" />
+                                    <circle class="pt" cx="60" cy="26.7" r="3.5" />
+                                    <circle class="pt" cx="117" cy="29.6" r="3.5" />
+                                    <circle class="pt" cx="174" cy="42.3" r="3.5" />
+                                    <circle class="pt" cx="231" cy="55.9" r="3.5" />
+                                    <circle class="pt" cx="288" cy="70.7" r="3.5" />
+                                    <circle class="pt" cx="345" cy="79.8" r="3.5" />
+                                    <circle class="pt" cx="402" cy="94.2" r="3.5" />
+                                    <circle class="pt" cx="459" cy="104.9" r="4.5" style="fill:var(--oc-red)" />
+                                    <text class="lab" x="60" y="15" text-anchor="start">23,450</text>
+                                    <text class="lab" x="459" y="92" text-anchor="end"
+                                        style="fill:var(--oc-red)">22,356</text>
+                                    <text class="qx" x="60" y="136" text-anchor="middle">24년도 1분기</text>
+                                    <text class="qx" x="174" y="136" text-anchor="middle">24년도 3분기</text>
+                                    <text class="qx" x="288" y="136" text-anchor="middle">25년도 1분기</text>
+                                    <text class="qx" x="402" y="136" text-anchor="middle">25년도 3분기</text>
+                                </svg>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="oc-take">전국적인 폐업 흐름이 서울 카페 시장에서도 그대로 나타난다</p>
+
+                </div>
+            </section>
+
+
+            <footer>
+                출처: 왼쪽 국세청 국세통계(연도별 폐업 사업자 수, 전국·전 업종) · 오른쪽 서울시 상권분석서비스 커피-음료 CS100010, 팀 가공 데이터
+            </footer>
+
+        </main>
+    </div>
+    <script src="js/countup.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
