@@ -218,3 +218,21 @@
     color: #ffffff;
     text-shadow: 0 0 3px #17243a, 0 0 3px #17243a;   /* 테두리 선 위에서도 글자가 또렷하게 */
 }
+
+/* 12/9: TOP 10 목록 아래 극단값 설명이 붙어 목록 박스가 길어진 만큼 지도가 늘어나 왼쪽 빈칸을 채움
+   (지도 크기가 바뀌면 page7_summary.js 의 ResizeObserver 가 지도를 다시 맞춤) */
+.p3s-grid:has(.p3s-inote) > .panel:has(#p7Map) #p7Map {
+    flex: 1 0 460px;
+    height: auto;
+}
+
+/* 12/9: '구별로 보면' 표 - 6쪽 '종류별로 보면' 표처럼 구(첫 열)만 왼쪽, 숫자 열은 가운데 정렬 */
+.p7-gu th,
+.p7-gu td {
+    text-align: center !important;
+}
+
+.p7-gu th:first-child,
+.p7-gu td:first-child {
+    text-align: left !important;
+}

@@ -204,6 +204,13 @@ body {
     color: #fff;
 }
 
+/* 12/9: 강조 막대가 짧을 때(카페 5년 생존율) 숫자를 막대 오른쪽 바깥에 빨간 글씨로 */
+.sx-row.seoul.out .sx-val {
+    left: calc(var(--w) + 10px);
+    right: auto;
+    color: var(--sx-red);
+}
+
 .sx-pop {
     display: block;
     font-family: var(--sx-sans);
@@ -265,9 +272,9 @@ body {
     justify-content: space-between;
     gap: 8px 20px;
     flex-wrap: wrap;
-    font-size: 12px;   /* 12/4: 11.5px → 다른 페이지 하단 주석과 같은 12px */
+    font-size: 13px;   /* 12/9: 다른 페이지 각주와 같이 13px, 진하게 */
     line-height: 1.6;
-    color: var(--sx-dim);
+    color: var(--sx-sub);
     border-top: 1px solid var(--sx-line);
     padding-top: 14px;
 }
@@ -402,4 +409,42 @@ body {
     font-size: 13px;
     line-height: 1.55;
     color: #7b8798;
+}
+
+/* 12/9: 박스 안 설명(출처 확인)은 박스의 기본 간격(20px)만 띄움
+   - 공통 규칙의 위 여백(12px)이 박스 간격에 더해져 구분선 위가 32px로 벌어지던 것 수정 */
+.sx-panel > .p3s-inote {
+    margin-top: 0;
+}
+
+/* 12/9: 막대 숫자를 막대 안쪽 오른쪽에, 흰 글씨 (2쪽 개폐업 현황 막대와 같은 방식)
+   숫자가 막대 안에 들어 있어서 막대가 자라날 때 숫자도 함께 나타남 */
+.sx-bar {
+    position: relative;
+}
+
+.sx-row .sx-bar .sx-val {
+    position: absolute;
+    inset: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* 12/9: 카드 안 빨간 강조 숫자(2배, 34.6%) 크기 조금 줄임 (72px → 56px) */
+.sx-big b {
+    font-size: clamp(40px, 4.6vw, 56px);
+}
+
+/* 12/9: 식당 수 · 카페 생존율 두 카드 너비를 반반으로 (예전 1 : 1.25) */
+.sx-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }

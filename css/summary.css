@@ -28,7 +28,7 @@
 .p3s-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;                     /* 12/9: 18px → 20px (아래 그래프 박스·설명 카드 간격과 통일) */
     margin-bottom: 20px;
 }
 
@@ -190,11 +190,13 @@
 }
 
 .p3s-note {
-    font-size: 12px;
-    color: #8a95a8;
+    font-size: 13px;       /* 12/9 피드백: 각주가 연하고 작아 안 보임 → 12px #8a95a8 에서 진하게 */
+    color: #56637a;
     line-height: 1.7;
     margin-top: 6px;
 }
+
+/* 12/9: 설명 카드(.p3s-keys/.p3s-key/.p3s-inote)는 page1·2에서도 쓰도록 css/style.css 11번 섹션으로 옮김 */
 
 .p3s-note a {
     color: #5b7bb0;
@@ -281,10 +283,11 @@
     font-weight: 600;
 }
 
-/* 12/4: 숫자 카드 안 가로 막대는 모든 페이지에서 카드 아래쪽에 붙임
-   (막대 개수가 달라도 옆 카드와 막대 끝선이 맞음). 예전엔 page3·7·8·9·10에만 있던 규칙 */
+/* 12/9: 숫자 카드 안 가로 막대는 설명 바로 아래에 붙임 (모든 페이지 공통)
+   막대 개수가 달라도 세 카드의 막대 시작선이 같고, 남는 공간은 카드 아래쪽으로 감
+   (12/4엔 카드 아래쪽에 붙였는데, 막대가 적은 카드는 가운데가 비어 보여 변경) */
 .p3s-cards .p3s-card .p4c-bars {
-    margin-top: auto;
+    margin-top: 0;
     padding-top: 12px;
 }
 
@@ -304,4 +307,36 @@
 .p3s-card .k,
 .p4c-top .k {
     line-height: 1.4;           /* 기본값 → 1.4: 두 줄로 꺾이는 카드 제목 */
+}
+
+
+/* 브랜드 로고 아이콘 (page9·page10 공통, 간판 색) */
+.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-right: 9px;
+    vertical-align: middle;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.p4c-top .bi {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    border-radius: 6px;
+    margin-right: 6px;
+}
+
+
+/* 12/9: 4쪽 '회귀분석으로 다시 확인' 표 - 다른 표들처럼 첫 열(요인)만 왼쪽, 나머지 열(제목 포함)은 가운데 정렬
+   (4쪽은 page4.css를 불러오지 않아 여기에 둠) */
+.p4-reg th:not(:first-child),
+.p4-reg td:not(:first-child) {
+    text-align: center;
 }

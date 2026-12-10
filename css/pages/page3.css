@@ -6,3 +6,9 @@
 .p3cards .p4c-row {
     grid-template-columns: 62px 1fr 58px;
 }
+
+/* 12/9: '상권 유형별' 표 - 6쪽 '종류별로 보면' 표처럼 첫 열만 왼쪽, 나머지 열(제목 포함)은 가운데 정렬 */
+.p3-type th:not(:first-child),
+.p3-type td:not(:first-child) {
+    text-align: center !important;
+}

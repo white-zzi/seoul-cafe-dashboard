@@ -105,3 +105,21 @@
 .p6-summary-table + .p3s-note {
     transform: translateY(20px);
 }
+
+/* 12/9: 열 이름이 길어진 뒤('분기 가중평균 폐업비율') 글자가 세 줄로 쪼개지던 것 정리
+   - 숫자 칸은 한 줄로, 열 이름은 정해 둔 곳(<br>)에서만 줄바꿈, 좌우 여백 16px → 10px */
+.p6-summary-table th,
+.p6-summary-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: nowrap;
+}
+
+.p6-summary-table td:first-child {
+    white-space: normal;
+}
+
+/* 표 아래 박스 안 설명은 다른 박스와 같은 간격 (예전 각주용 위치 보정 대신) */
+.p6-summary-table + .p3s-inote {
+    margin-top: 20px;
+}

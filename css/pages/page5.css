@@ -134,3 +134,40 @@
     padding-top: 0;
     justify-content: space-between;
 }
+
+/* 12/9: '유형별 한눈에 비교' 표
+   - 열 제목은 아래쪽 기준선에 맞추고, 정해 둔 줄바꿈(<br>)에서만 꺾이게 (폐업비율 2줄)
+   - 유형 열은 내용 폭만큼만 → 유형과 숫자 열 사이 빈칸을 줄임 */
+.p5-tbl th {
+    vertical-align: bottom;
+    white-space: nowrap;
+}
+
+.p5-tbl td {
+    white-space: nowrap;
+}
+
+.p5-tbl th:first-child,
+.p5-tbl td:first-child {
+    width: 1%;
+    padding-right: 4px;
+}
+
+/* 12/9: 상단 카드 높이 맞춤 - '후보 상권'·'우선 검토형' 글씨 위치를 '분류 기준' 카드에 맞춤
+   큰 숫자는 분류 기준의 두 값과 같은 높이(가운데), 설명은 분류 기준 설명과 같은 맨 아래 줄 */
+.p3s-cards .p3s-card:not(:has(.p5-th)) {
+    display: flex;
+    flex-direction: column;
+}
+
+.p3s-cards .p3s-card:not(:has(.p5-th)) > .big {
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: 44px;            /* 12/9: 34px → 44px, 분류 기준 카드의 두 값이 차지하는 높이에 맞춰 키움 */
+}
+
+/* 12/9: 6쪽 '종류별로 보면' 표처럼 유형(첫 열)만 왼쪽, 숫자 열(제목 포함)은 가운데 정렬 */
+.p5-tbl th:not(:first-child),
+.p5-tbl td:not(:first-child) {
+    text-align: center;
+}

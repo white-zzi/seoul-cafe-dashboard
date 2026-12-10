@@ -40,9 +40,9 @@
             const t1 = big[0];
             set("p7C3", t1["상권_코드_명"]);
             set("p7C3Chip", `${t1.gu} · ${t1["상권_구분"]}`);
-            set("p7C3Cap", "점포당 분기 매출(만원) · 폐업비율");
+            set("p7C3Cap", "점포당 분기 매출(만원) · 분기 가중평균 폐업비율");
             set("p7C3Bars", `<div class="p4c-row" style="grid-template-columns:88px 1fr"><span>분기 매출</span><b style="text-align:left;font-size:18px">${man(t1["점포당_매출(만원)"])}만</b></div>
-                <div class="p4c-row" style="grid-template-columns:88px 1fr"><span>폐업비율</span><b style="text-align:left;font-size:18px">${pct(t1["집계_폐업비율"])}</b></div>`);
+                <div class="p4c-row" style="grid-template-columns:88px 1fr"><span>분기 가중평균<br>폐업비율</span><b style="text-align:left;font-size:18px">${pct(t1["집계_폐업비율"])}</b></div>`);
 
             // 목록
             const reset = document.getElementById("p7Reset");
@@ -118,7 +118,7 @@
             const lowRatio = rank.filter(g => allCnt[g] >= 20).sort((a, b) => priCnt[a] / allCnt[a] - priCnt[b] / allCnt[b])[0];
             set("p7Chk1", `${top3.join("·")} 세 곳에 우선 검토 상권의 ${Math.round(top3n / total * 100)}%가 있음`);
             set("p7Chk2", `${lowRatio}는 후보 ${allCnt[lowRatio]}곳 중 우선 검토 ${priCnt[lowRatio]}곳(${Math.round(priCnt[lowRatio] / allCnt[lowRatio] * 100)}%)뿐`);
-            set("p7Chk3", `목록은 점포 ${MIN}개 이상만, 작은 상권은 상세 페이지에서 따로 확인`);
+            set("p7Chk3", `점포 ${MIN}개 미만 상권은 매출·폐업이 크게 흔들려 목록에서 뺌`);
             set("p7Script",
                 `우선 검토 상권 ${total}곳을 구별로 보면 ${top3.join(", ")} 순으로 많고, 이 세 구에만 ${Math.round(top3n / total * 100)}%가 몰려 있습니다. ` +
                 `점포당 매출이 가장 높은 곳은 ${t1.gu}의 ${t1["상권_코드_명"]}로 한 가게 분기 매출이 ${man(t1["점포당_매출(만원)"])}만원입니다. ` +

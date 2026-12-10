@@ -28,16 +28,18 @@
             const byStore = [...fin].sort((a, b) => b["가맹점수"] - a["가맹점수"]);
             const byChg = [...fin].sort((a, b) => b["가맹점수_증감"] - a["가맹점수_증감"]);
 
+            // 12/9: 카드에서 강조하는 브랜드는 막대 이름도 브랜드 글자색 (BRAND_TONE)
+            const hl = (r, on) => on ? `<span style="color:${BRAND_TONE[r["브랜드"]].text};font-weight:600">${short(r["브랜드"])}</span>` : short(r["브랜드"]);
             set("p9C1", eok(tw["평균매출_원본값"]));
             set("p9C1Chip", `전년 +${tw["평균매출_증감률"].toFixed(1)}%`);
-            set("p9C1Bars", bySales.map(r => bar(short(r["브랜드"]), r["평균매출_원본값"], bySales[0]["평균매출_원본값"], r === tw ? COLOR[r["브랜드"]] : "#c9d1de", eok(r["평균매출_원본값"]))).join(""));
+            set("p9C1Bars", bySales.map(r => bar(hl(r, r === tw), r["평균매출_원본값"], bySales[0]["평균매출_원본값"], r === tw ? COLOR[r["브랜드"]] : "#c9d1de", eok(r["평균매출_원본값"]))).join(""));
             set("p9C2", mg["가맹점수"].toLocaleString() + "개");
             set("p9C2Chip", `+${Math.round(mg["가맹점수_증감"])}개 (+${Math.round(mg["가맹점수_증감률"])}%)`);
-            set("p9C2Bars", byStore.map(r => bar(short(r["브랜드"]), r["가맹점수"], byStore[0]["가맹점수"], r === mg ? COLOR[r["브랜드"]] : "#c9d1de", r["가맹점수"].toLocaleString() + "개")).join(""));
+            set("p9C2Bars", byStore.map(r => bar(hl(r, r === mg), r["가맹점수"], byStore[0]["가맹점수"], r === mg ? COLOR[r["브랜드"]] : "#c9d1de", r["가맹점수"].toLocaleString() + "개")).join(""));
             set("p9C3", sign(Math.round(ed["가맹점수_증감"])) + "개");
             set("p9C3Chip", `${ed["가맹점수_증감률"].toFixed(1)}%`);
             const mx = Math.max(...fin.map(r => Math.abs(r["가맹점수_증감"])));
-            set("p9C3Bars", byChg.map(r => bar(short(r["브랜드"]), Math.abs(r["가맹점수_증감"]), mx, r["가맹점수_증감"] < 0 ? COLOR["이디야커피"] : "#c9d1de", sign(Math.round(r["가맹점수_증감"])) + "개")).join(""));
+            set("p9C3Bars", byChg.map(r => bar(hl(r, r === ed), Math.abs(r["가맹점수_증감"]), mx, r["가맹점수_증감"] < 0 ? COLOR["이디야커피"] : "#c9d1de", sign(Math.round(r["가맹점수_증감"])) + "개")).join(""));
 
             set("p9Body", bySales.map(r => `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${COLOR[r["브랜드"]]};margin-right:6px"></span>${r["브랜드"]}</td>
                 <td>${r["가맹점수"].toLocaleString()}</td><td class="${r["가맹점수_증감"] < 0 ? "neg" : ""}">${sign(Math.round(r["가맹점수_증감"]))}</td>
@@ -64,14 +66,14 @@
             const open25 = o25["연간_개업점포수"] ?? o25["개업점포수"], close25 = o25["연간_폐업점포수"] ?? o25["폐업점포수"];
             set("p9Con", [
                 [sign(open25 - close25), "red", "시장은 줄고 있다", `2025년 개업 ${open25.toLocaleString()} · 폐업 ${close25.toLocaleString()}, 폐업이 더 많음`],
-                [(sH["중앙값_점포당매출"] / sL["중앙값_점포당매출"]).toFixed(1) + "배", "", "가게 많은 상권이 오히려 유리", "한 가게 매출이 높고 폐업은 더 낮음"],
-                ["직장인", "", "손님은 직장인구를 따라온다", "유동·상주인구보다 직장인구가 매출과 가장 관련"],
+                [(sH["중앙값_점포당매출"] / sL["중앙값_점포당매출"]).toFixed(1) + "배", "", "가게 많은 상권, 매출이 높았다", "한 가게 매출이 높고 분기 가중평균 폐업비율은 조금 낮음"],
+                ["직장인", "", "매출과 가장 관련 큰 인구는 직장인구", "유동·상주인구보다 관련이 크지만, 설명되는 매출 차이는 약 33%"],
                 [pri["상권수"] + "곳", "", "우선 검토 상권부터", "후보 561곳 중 매출은 높고 폐업은 낮은 곳, 64%가 발달상권"],
-                ["현장", "red", "숫자 다음엔 발로 확인", "임대료·투자비·손익분기점은 데이터에 없음"]
+                ["현장", "red", "숫자 다음엔 발로 확인", "실제 임대 조건·손익분기점은 현장에서 확인"]
             ].map(([n, c, t, d]) => `<li><span class="num ${c}">${n}</span><span><b>${t}</b><small>${d}</small></span></li>`).join(""));
 
             set("p9Flow", steps.sort((a, b) => a["단계"] - b["단계"]).map(s => `<li class="${s["단계"] >= 6 ? "field" : ""}"><span class="n">${s["단계"]}</span>
-                <span><b>${s["검토영역"]}</b><small>${s["주요검토지표"]}</small></span></li>`).join(""));
+                <span><b>${s["검토영역"]}</b><small>${String(s["주요검토지표"]).replace("집계 폐업 비율", "분기 가중평균 폐업비율")}</small></span></li>`).join(""));
 
             set("p9Script",
                 `프랜차이즈를 고민한다면, 가맹점 한 곳 매출은 투썸플레이스가 ${eok(tw["평균매출_원본값"])}으로 가장 높고, 매장 수는 메가MGC커피가 1년 새 ${Math.round(mg["가맹점수_증감"])}개 늘어 ${mg["가맹점수"].toLocaleString()}개로 가장 많습니다. ` +

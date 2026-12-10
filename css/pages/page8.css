@@ -21,7 +21,7 @@
 .p8grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;                     /* 12/9: 16px → 20px (다른 박스 간격과 통일) */
     margin-bottom: 20px;
 }
 
@@ -212,4 +212,33 @@
     font-size: 13px;
     line-height: 1.55;
     color: #7b8798;
+}
+
+/* 12/9: 전략 카드 정리
+   - 수치 표(dl)의 이름과 값이 같은 줄 기준선에 오도록
+   - 대표 사례 한 줄이 '점포 13 / 개'처럼 단어 중간에서 꺾이지 않게 (항목 단위로만 줄바꿈) */
+.p8c dl {
+    align-items: baseline;
+}
+
+.p8c .cs span {
+    white-space: nowrap;
+}
+
+/* 12/9: 전략 카드 '개인·프랜차이즈·주의' 줄 간격 통일
+   - 모든 줄 높이를 20px로 고정 (꼬리표가 들어간 첫 줄만 조금 높아지던 것 정리)
+   - 항목마다 두 줄 높이를 확보 → 네 카드의 개인/프랜차이즈/주의 줄이 가로로 나란히 */
+.p8c .st {
+    gap: 10px;
+}
+
+.p8c .st p {
+    line-height: 20px;
+    min-height: 40px;
+}
+
+.p8c .st p em {
+    line-height: 18px;
+    padding: 0 7px;
+    vertical-align: 0;
 }

@@ -26,10 +26,17 @@
     const BAND = { "10평": "10~15평", "20평": "17~24평", "45평": "40~55평" };
     const RSHORT = r => r.replace("권", "");
     const bar = (label, val, max, color, txt) => barRow(label, val, max, color, txt, "p4c-row p10-row");
+    // 12/9 피드백: 표본(매물 건수)이 30건 미만이면 숫자 옆에 n 표시
+    const SMALL_N = 30;
+    // 12/9: 표본(매물 건수)은 숫자 옆이 아니라 브랜드 이름 쪽에 범위로 표시 (숫자 칸은 금액만)
+    const nRange = b => { const ns = d.regions.filter(r => r !== "전체").map(r => d.total.find(t => t["권역"] === r && t["브랜드"] === b).표본);
+        return `매물 ${Math.min(...ns)}~${Math.max(...ns)}건`; };
+    let d;
+    const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 
     document.addEventListener("DOMContentLoaded", async () => {
         try {
-            const d = await fetchJSON(DATA);
+            d = await fetchJSON(DATA);
             const regions = d.regions.filter(r => r !== "전체");
             const tot = (reg, b) => d.total.find(t => t["권역"] === reg && t["브랜드"] === b);
             const site = (reg, band) => d.sites.find(s => s["권역"] === reg && s["평수구간"] === band);
@@ -55,13 +62,11 @@
                 const mx = Math.max(...vals.map(v => v.최소)), mn = Math.min(...vals.map(v => v.최소));
                 set(idBig, eok(tot("전체", b).최소));
                 set(idChip, `권역별 ${eok(mn)}~${eok(mx)}`);
-                set(idBars, vals.map(v => bar(RSHORT(v["권역"]) + (v.표본주의 ? "*" : ""), v.최소, mx,
+                set(idBars, vals.map(v => bar(RSHORT(v["권역"]), v.최소, mx,
                     v.최소 === mx ? color : "#c9d1de", eok(v.최소))).join(""));
             };
             cardFor("이디야커피", "p10C2", "p10C2Chip", "p10C2Bars", COLOR["이디야커피"]);
             cardFor("투썸플레이스", "p10C3", "p10C3Chip", "p10C3Bars", COLOR["투썸플레이스"]);
-            // 12/4: 카드 큰 숫자 카운트업 (js/countup.js)
-            if (window.countUp) ["p10C1", "p10C2", "p10C3"].forEach(id => countUp(document.getElementById(id)));
 
             // ── 권역 × 브랜드 표: 행 = 브랜드(싼 순), 열 = 전체 + 5개 권역 + 권역 차이 ──
             const gaps = NAMES.map(b => { const v = regions.map(r => tot(r, b).최소); return Math.max(...v) - Math.min(...v); });
@@ -71,15 +76,52 @@
                 const v = regions.map(r => tot(r, b));
                 const mx = Math.max(...v.map(t => t.최소)), mn = Math.min(...v.map(t => t.최소));
                 const cell = t => { const cls = t.최소 === mx ? "pill hi" : t.최소 === mn ? "pill lo" : "";
-                    const txt = t["표시"] + (t.표본주의 ? "<sup>*</sup>" : "");
+                    const txt = t["표시"];
                     return `<td${t.표본주의 ? ` title="표본 ${t.표본}건"` : ""}>${cls ? `<span class="${cls}">${txt}</span>` : txt}</td>`; };
                 const grp = (b === "이디야커피" || b === "투썸플레이스") ? ' class="grp"' : "";
-                return `<tr${grp}><td class="br">${badge(b)}${SHORT[b]}<small>${brand(b)["기준평수"]}</small></td>` +
+                return `<tr${grp}><td class="br">${badge(b)}${SHORT[b]}<small>${brand(b)["기준평수"]} · ${nRange(b)}</small></td>` +
                     `<td class="all">${tot("전체", b)["표시"]}</td>${v.map(cell).join("")}` +
                     `<td class="gap"><b>${(gaps[i] / 10000).toFixed(1)}억</b><span style="width:${Math.round(gaps[i] / gMax * 60)}px"></span></td></tr>`;
             }).join(""));
-            const star = d.total.filter(t => t.표본주의).map(t => `${t["권역"]} ${t.표본}건`).join(", ");
-            set("p10Star", `* 투썸(40~55평) 매물이 ${star}뿐이라 참고만. 도심권 권리금(7,500만)이 가장 높아 10평 브랜드는 모두 도심권이 가장 비쌈. 개인 카페는 본사 비용을 4,000만~6,000만 원으로 추정한 범위.`);
+            // 12/9: 표 칸에는 n을 넣지 않고, 매물이 30건 미만인 칸의 n을 표 아래 '표본' 설명에 모아 적음
+            const nGroup = (label, brand) => {
+                const items = regions.map(r => tot(r, brand)).filter(t => t.표본 < SMALL_N).map(t => `${RSHORT(t["권역"])} n=${t.표본}`);
+                return items.length ? `${label} ${items.join(", ")}` : "";
+            };
+            const nText = [nGroup("10평", "메가MGC커피"), nGroup("이디야", "이디야커피"), nGroup("투썸", "투썸플레이스")].filter(Boolean).join(" · ");
+            set("p10Star", `매물 ${SMALL_N}건 미만: ${nText}. 매물이 적은 칸은 참고만 하세요.`);
+            set("p10C1N", " · " + nRange("메가MGC커피"));
+            set("p10C2N", " · " + nRange("이디야커피"));
+            set("p10C3N", " · " + nRange("투썸플레이스"));
+
+            // ── 12/9 피드백: 월세 ÷ 월매출 (권역별) ──
+            // 월매출 = 우선 검토형 발달상권(104곳) 점포당 분기 매출 ÷ 3, 권역은 상권→구(web_data/candidate_gu.json)로 배정
+            const [pri, guMap] = await Promise.all([
+                fetchJSON(JSON_BASE + "jj_E_candidate/jj_28_priority_detail.json"),
+                fetchJSON("web_data/candidate_gu.json")
+            ]);
+            const guToReg = {};
+            regions.forEach(r => site(r, "10~15평")["포함_구"].split("·").forEach(g => { guToReg[g.endsWith("구") ? g : g + "구"] = r; }));
+            const dev = pri.filter(p => p["상권_구분"] === "발달상권");
+            const rentRows = regions.map(r => {
+                const sales = dev.filter(p => guToReg[(guMap[String(p["상권_코드"])] || {}).gu] === r).map(p => p["점포당_매출(만원)"] / 3);
+                const s = site(r, "10~15평");
+                return { r, n: sales.length, sales: median(sales), rent: s["월세_중앙값"], rn: s["건수"] };
+            }).map(x => ({ ...x, ratio: x.rent / x.sales * 100 })).sort((a, b) => b.sales - a.sales);
+            const allSales = dev.map(p => p["점포당_매출(만원)"] / 3);
+            const allRatio = site("전체", "10~15평")["월세_중앙값"] / median(allSales) * 100;
+            const rMax = Math.max(...rentRows.map(x => x.ratio)), rMin = Math.min(...rentRows.map(x => x.ratio));
+            set("p10RentBody", rentRows.map(x => {
+                const cls = x.ratio === rMax ? "hi" : x.ratio === rMin ? "lo" : "";
+                return `<tr><td><b>${x.r}</b></td>` +
+                    `<td>${man(x.sales)} 원 <span class="p10-n">상권 ${x.n}곳</span></td>` +
+                    `<td>${man(x.rent)} 원 <span class="p10-n">n=${x.rn}</span></td>` +
+                    `<td><span class="ratio ${cls}"><span class="t"><i style="width:${Math.max(2, x.ratio / rMax * 100)}%"></i></span><b>${x.ratio.toFixed(1)}%</b></span></td></tr>`;
+            }).join(""));
+            const hi = rentRows.find(x => x.ratio === rMax), lo = rentRows.find(x => x.ratio === rMin);
+            const top = rentRows[0], bottom = rentRows[rentRows.length - 1];
+            set("p10RentKey",
+                `월세는 점포당 월매출의 약 ${Math.round(allRatio)}%입니다. ${hi.r}은 매출이 가장 낮은데 월세는 높아 부담이 ${hi.ratio.toFixed(0)}%로 가장 큽니다(매물 n=${hi.rn}, 표본 작음). 월세는 매물 호가 기준입니다.`);
 
             // ── 차트 ──
             if (typeof Chart === "undefined") throw new Error("Chart.js가 연결되지 않았습니다.");

@@ -42,7 +42,7 @@
             if (scriptEl) scriptEl.textContent =
                 `흔히 카페가 많은 곳은 경쟁이 심해서 피해야 한다고 생각합니다. 그런데 데이터는 반대였습니다. ` +
                 `카페가 많은 상권의 한 가게 분기 매출은 ${man(sHigh["중앙값_점포당매출"])}만원으로, 카페가 적은 상권(${man(sLow["중앙값_점포당매출"])}만원)의 약 ${ratio.toFixed(1)}배입니다. ` +
-                `폐업비율도 ${pct(cHigh["집계_폐업비율"])}로 오히려 더 낮았습니다. 가게가 몰린 곳은 이미 손님이 검증된 곳이라는 뜻입니다.`;
+                `분기 가중평균 폐업비율도 ${pct(cHigh["집계_폐업비율"])}로 조금 낮았습니다. 다만 장사가 잘되는 곳에 가게가 몰렸을 수도 있어 원인은 단정할 수 없습니다.`;
 
             // 차트 A: 경쟁 수준별 점포당 매출 중앙값
             const navy = "#2f5aa8", grayA = "#b9c5d8", grayB = "#93a7c6";
@@ -73,7 +73,7 @@
                 plugins: [valueLabels(v => v.toLocaleString() + "만")]
             });
 
-            // 차트 B: 폐업비율 (경쟁 수준별 / 매출 수준별)
+            // 차트 B: 분기 가중평균 폐업비율 (경쟁 수준별 / 매출 수준별)
             new Chart(document.getElementById("p3sCloseChart"), {
                 type: "bar",
                 data: {
@@ -93,7 +93,7 @@
                         tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw.toFixed(1)}%` } }
                     },
                     scales: {
-                        y: { beginAtZero: true, suggestedMax: 6, title: { display: true, text: "폐업비율 (%)" }, grid: { color: "#eef1f6" } },
+                        y: { beginAtZero: true, suggestedMax: 6, title: { display: true, text: "분기 가중평균 폐업비율 (%)", font: { size: 11 } }, grid: { color: "#eef1f6" } },
                         x: { grid: { display: false } }
                     }
                 },

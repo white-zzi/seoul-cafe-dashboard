@@ -97,7 +97,10 @@
 
             // 회귀 표
             const m3 = perf.find(p => p["연도"] === YEAR && p["모형"] === "Model 3");
-            set("p4R2", `인구·점포 요인을 함께 넣어도 같은 결론. 이 요인들로 매출 차이의 약 ${Math.round(m3["R2"] * 100)}%를 설명`);
+            set("p4R2", "인구·점포 요인을 함께 넣어도 같은 방향 (2025)");
+            // 12/9 피드백: 설명력(R²)과 나머지 몫을 본문에 같이 표시
+            set("p4KeyR2", `약 ${Math.round(m3["R2"] * 100)}%`);
+            set("p4KeyRest", `약 ${100 - Math.round(m3["R2"] * 100)}%`);
             const NAME = { log_worker: "직장인구", log_floating: "유동인구", log_resident: "상주인구", log_stores: "카페 점포 수", franchise_share_10: "프랜차이즈 비중" };
             const ORDER = ["log_worker", "log_floating", "log_resident", "log_stores", "franchise_share_10"];
             set("p4CoefBody", ORDER.map(v => coef.find(c => c["연도"] === YEAR && c["모형"] === "Model 3" && c["변수"] === v)).filter(Boolean).map(c => {
@@ -108,9 +111,9 @@
             }).join(""));
 
             set("p4Script",
-                `카페 매출은 어떤 인구를 따라갈까요? 많은 분들이 유동인구를 떠올리지만, 데이터로는 거의 관계가 없었습니다. ` +
+                `카페 매출은 어떤 인구와 가장 관련이 있을까요? 많은 분들이 유동인구를 떠올리지만, 데이터로는 거의 관계가 없었습니다. ` +
                 `매출과 가장 관련 있는 건 직장인구였습니다. 직장인구가 많은 상권의 한 가게 매출은 ${man(wH)}만원으로 적은 상권의 ${(wH / wL).toFixed(1)}배입니다. ` +
-                `반대로 주거지처럼 상주인구가 많은 상권은 매출이 오히려 ${Math.round((1 - rH / rL) * 100)}% 낮았습니다. 회귀분석으로 다른 요인을 함께 넣어도 결론은 같았습니다.`);
+                `반대로 주거지처럼 상주인구가 많은 상권은 매출이 오히려 ${Math.round((1 - rH / rL) * 100)}% 낮았습니다. 회귀분석으로 다른 요인을 함께 넣어도 방향은 같았지만, 설명되는 매출 차이는 약 3분의 1입니다.`);
         } catch (e) {
             console.error("4번 요약 페이지 오류:", e);
         }

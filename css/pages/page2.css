@@ -623,3 +623,32 @@ body {
 .oc-vb .b {
     flex-shrink: 0;
 }
+
+/* 12/9: '100.8만 명' 숫자와 단위를 한 덩어리로 - 같은 크기·같은 굵기(700), 단위 앞은 한 칸만 띄움 */
+.oc-big {
+    gap: 0;
+}
+
+.oc-big b {
+    font-weight: 700;
+}
+
+.oc-big .unit {
+    margin-left: .22em;
+    font-family: var(--oc-mono);
+    font-size: clamp(42px, 5.4vw, 66px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+/* 12/9: '만 명'만 살짝 작게 (숫자의 약 86%) - 숫자와 단위가 비슷한 크기로 느껴지게, 굵기는 같게 */
+.oc-big .unit {
+    margin-left: .12em;
+    font-size: clamp(36px, 4.6vw, 57px);
+}
+
+/* 12/9: 한글(만 명)은 글자 바닥이 숫자보다 기준선 아래로 내려와 살짝 처져 보임 → 약 4px 올려 숫자와 바닥선 맞춤 */
+.oc-big .unit {
+    position: relative;
+    top: -.08em;
+}
